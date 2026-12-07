@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sujal Shah — Information Technology Student & Aspiring Software Developer</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Portfolio of Sujal Shah, Information Technology engineering student at PCCOE Pune. Web developer, software developer and technology enthusiast building ideas into reality." />
+  <meta name="keywords" content="Sujal Shah, PCCOE, Information Technology, Web Developer, Software Developer, Portfolio, Pune" />
+  <meta name="author" content="Sujal Shah" />
+  <meta name="theme-color" content="#080B12" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sujal Shah — Portfolio" />
+  <meta property="og:description" content="Building Ideas Into Reality. IT engineering student at PCCOE, Pune." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/projects/linkora.png" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90' fill='%233B82F6' font-family='Arial' font-weight='bold'>S</text></svg>" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ====== NAVBAR ====== -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-inner container" aria-label="Main navigation">
+      <a href="#home" class="nav-logo" aria-label="Sujal Shah — home">
+        <span class="logo-mark">S</span><span class="logo-text">ujal<span class="accent">.</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#journey" class="nav-link">Journey</a></li>
+        <li><a href="#github" class="nav-link">GitHub</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="assets/resume.pdf" class="btn btn-sm btn-outline nav-resume" id="resumeBtn" download>Resume</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ====== HERO ====== -->
+    <section class="hero" id="home">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="hero-orbs" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+      </div>
+      <div class="floating-icons" aria-hidden="true">
+        <span class="f-icon" style="--d:0s;   --x:8%;  --y:22%">&lt;/&gt;</span>
+        <span class="f-icon" style="--d:1.2s; --x:85%; --y:18%">{ }</span>
+        <span class="f-icon" style="--d:2.4s; --x:12%; --y:72%">#</span>
+        <span class="f-icon" style="--d:0.8s; --x:88%; --y:66%">⌘</span>
+        <span class="f-icon" style="--d:1.8s; --x:75%; --y:40%">λ</span>
+        <span class="f-icon" style="--d:2.9s; --x:20%; --y:45%">∑</span>
+      </div>
+
+      <div class="hero-content container">
+        <p class="hero-hello reveal-up" style="--delay:.1s">HELLO, I'M</p>
+        <h1 class="hero-name" aria-label="Sujal Shah">
+          <span class="name-line">
+            <span class="char">S</span><span class="char">U</span><span class="char">J</span><span class="char">A</span><span class="char">L</span>
+            <span class="char space"> </span>
+            <span class="char accent-c">S</span><span class="char accent-c">H</span><span class="char accent-c">A</span><span class="char accent-c">H</span>
+          </span>
+        </h1>
+        <p class="hero-sub reveal-up" style="--delay:.9s">Information Technology Student <span class="divider">|</span> Aspiring Software Developer</p>
+        <p class="hero-typing reveal-up" style="--delay:1.1s" aria-live="polite">
+          <span class="typing-prefix">I am a&nbsp;</span><span id="typingText" class="typing-text"></span><span class="cursor" aria-hidden="true">|</span>
+        </p>
+        <div class="hero-cta reveal-up" style="--delay:1.3s">
+          <a href="#projects" class="btn btn-primary">Explore My Projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+        </div>
+        <p class="hero-tagline reveal-up" style="--delay:1.5s">“Building Ideas Into Reality.”</p>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About section">
+        <span class="mouse"><span class="wheel"></span></span>
+      </a>
+    </section>
+
+    <!-- ====== ABOUT ====== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">01. About</span>
+          <h2 class="section-title">About <span class="accent">Me</span></h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p class="about-lead">I'm <strong>Sujal Shah</strong>, an Information Technology engineering student at <strong>PCCOE, Pune</strong>. I'm passionate about technology, programming and developing innovative digital solutions.</p>
+            <p>I enjoy transforming ideas into practical applications that solve real-world problems. My interests include web development, artificial intelligence, database management and software engineering. I believe in learning by building and continuously improving my technical skills.</p>
+            <ul class="about-points">
+              <li>Currently pursuing B.Tech in Information Technology</li>
+              <li>Studying at PCCOE, Pune</li>
+              <li>Interested in software development</li>
+              <li>Passionate about building real-world applications</li>
+              <li>Exploring AI and modern technologies</li>
+            </ul>
+            <div class="about-meta">
+              <div class="meta-item"><span class="meta-label">Location</span><span class="meta-value">Pune, Maharashtra, India</span></div>
+              <div class="meta-item"><span class="meta-label">Degree</span><span class="meta-value">B.Tech — Information Technology</span></div>
+              <div class="meta-item"><span class="meta-label">Graduation</span><span class="meta-value">Expected 2030</span></div>
+            </div>
+          </div>
+
+          <!-- Education card -->
+          <aside class="edu-card glass reveal" id="education" aria-label="Education">
+            <div class="edu-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="m12 3 10 5-10 5L2 8l10-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 10.5V15c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5" stroke="currentColor" stroke-width="1.6"/><path d="M22 8v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="edu-heading">Education</h3>
+            <div class="edu-body">
+              <h4>Pimpri Chinchwad College of Engineering <span class="accent">(PCCOE)</span></h4>
+              <p class="edu-degree">B.Tech — Information Technology</p>
+              <div class="edu-row">
+                <span class="chip chip-blue">2026 – 2030</span>
+                <span class="chip">Pune, Maharashtra</span>
+              </div>
+              <p class="edu-note">First-year engineering student focused on strong fundamentals in programming, problem solving and modern software development.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== SKILLS ====== -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">02. Skills</span>
+          <h2 class="section-title">Technical <span class="accent">Skills</span></h2>
+          <p class="section-desc">Honest snapshot of my current toolkit — growing every single week.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card glass reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="m8 6-6 6 6 6M16 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <h3>Programming</h3>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span>Python</span><span class="skill-level">Intermediate</span></div>
+              <div class="bar"><span class="bar-fill" style="--w:60%"></span></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span>JavaScript</span><span class="skill-level">Learning</span></div>
+              <div class="bar"><span class="bar-fill" style="--w:50%"></span></div>
+            </div>
+          </div>
+
+          <div class="skill-card glass reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M8 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <h3>Frontend</h3>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span>HTML</span><span class="skill-level">Comfortable</span></div>
+              <div class="bar"><span class="bar-fill" style="--w:70%"></span></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span>CSS</span><span class="skill-level">Comfortable</span></div>
+              <div class="bar"><span class="bar-fill" style="--w:65%"></span></div>
+            </div>
+          </div>
+
+          <div class="skill-card glass reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="8" ry="3" stroke="currentColor" stroke-width="1.8"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" stroke="currentColor" stroke-width="1.8"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <h3>Backend &amp; Database</h3>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span>Supabase</span><span class="skill-level">Learning</span></div>
+              <div class="bar"><span class="bar-fill" style="--w:55%"></span></div>
+            </div>
+            <p class="skill-note">Auth, database tables and APIs — used hands-on in LinkOra.</p>
+          </div>
+
+          <div class="skill-card glass reveal">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.4l-5 5a1.5 1.5 0 1 0 2.1 2.1l5-5a4.5 4.5 0 0 0 6.4-6.4l-2.8 2.8-2.1-2.1 2.8-2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              <h3>Development Tools</h3>
+            </div>
+            <div class="tool-chips">
+              <span class="chip">Git</span>
+              <span class="chip">GitHub</span>
+              <span class="chip">Vercel</span>
+              <span class="chip">Arena AI</span>
+            </div>
+            <p class="skill-note">Version control, deployment workflows and AI-assisted building.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PROJECTS ====== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">03. Projects</span>
+          <h2 class="section-title">My <span class="accent">Projects</span></h2>
+          <p class="section-desc">Real applications I've designed and built — learning by shipping.</p>
+        </div>
+
+        <!-- FEATURED: LINKORA -->
+        <article class="project-featured glass reveal" aria-labelledby="linkora-title">
+          <div class="pf-media">
+            <span class="badge badge-live"><span class="pulse-dot" aria-hidden="true"></span>LIVE</span>
+            <a href="https://linkoranew1.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkOra live website">
+              <img src="assets/projects/linkora.png" alt="LinkOra — student project collaboration platform interface" loading="lazy" />
+            </a>
+          </div>
+          <div class="pf-body">
+            <span class="pf-label">★ Featured Project</span>
+            <h3 id="linkora-title" class="pf-title">LinkOra</h3>
+            <p class="pf-sub">Student Project Collaboration Platform</p>
+            <p class="pf-desc">LinkOra helps college students discover teammates, create project groups, find available vacancies and collaborate with students based on their skills.</p>
+            <ul class="pf-features">
+              <li>Student authentication &amp; user profiles</li>
+              <li>Skills management &amp; team creation</li>
+              <li>Vacancy management with join requests</li>
+              <li>Accept / reject requests &amp; team profiles</li>
+              <li>Full database persistence</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Supabase</span><span class="tag">Vercel</span><span class="tag">GitHub</span>
+            </div>
+            <div class="pf-actions">
+              <a class="btn btn-primary btn-glow" href="https://linkoranew1.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <span class="pulse-dot light" aria-hidden="true"></span> LIVE PROJECT
+              </a>
+              <a class="btn btn-outline" href="https://github.com/sujal74-cell/Linkora" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+                Source Code
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- OTHER PROJECTS -->
+        <div class="projects-grid">
+          <article class="project-card glass reveal">
+            <div class="pc-media">
+              <img src="assets/projects/geetabill.png" alt="Geeta Bill billing management system interface" loading="lazy" />
+              <span class="badge badge-dev">In Development</span>
+            </div>
+            <div class="pc-body">
+              <h3>Geeta Bill</h3>
+              <p class="pc-sub">Business Billing Management System</p>
+              <p class="pc-desc">A billing application designed to simplify business invoice generation and management.</p>
+              <ul class="pc-features">
+                <li>Non-GST invoice generation</li>
+                <li>Multiple user accounts</li>
+                <li>Business billing management</li>
+                <li>Database integration</li>
+                <li>Future inventory integration</li>
+              </ul>
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Database</span></div>
+            </div>
+          </article>
+
+          <article class="project-card glass reveal">
+            <div class="pc-media">
+              <img src="assets/projects/inventory.png" alt="Copper wire inventory management system interface" loading="lazy" />
+              <span class="badge badge-dev">In Development</span>
+            </div>
+            <div class="pc-body">
+              <h3>Inventory Management System</h3>
+              <p class="pc-sub">Copper Wire Stock Management System</p>
+              <p class="pc-desc">A stock management application designed for managing copper wire inventory.</p>
+              <ul class="pc-features">
+                <li>Company-wise &amp; gauge-wise stock tracking</li>
+                <li>Home and shop inventory</li>
+                <li>Box-based stock management</li>
+                <li>Stock transfers &amp; transfer history</li>
+                <li>Stock alteration management</li>
+              </ul>
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Database</span></div>
+            </div>
+          </article>
+
+          <article class="project-card glass reveal">
+            <div class="pc-media">
+              <img src="assets/projects/ecoswitch.png" alt="EcoSwitch smart classroom electricity management concept" loading="lazy" />
+              <span class="badge badge-academic">Academic Project</span>
+            </div>
+            <div class="pc-body">
+              <h3>EcoSwitch</h3>
+              <p class="pc-sub">Smart Classroom Electricity Management</p>
+              <p class="pc-desc">An academic project focused on reducing unnecessary electricity consumption in classrooms through intelligent occupancy-based electricity management.</p>
+              <ul class="pc-features">
+                <li>Classroom occupancy detection concept</li>
+                <li>Smart electricity management</li>
+                <li>Reduced unnecessary power consumption</li>
+                <li>Improved energy efficiency</li>
+              </ul>
+              <div class="tags"><span class="tag">IoT Concept</span><span class="tag">Energy</span><span class="tag">Smart Systems</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== JOURNEY ====== -->
+    <section class="section section-alt" id="journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">04. Journey</span>
+          <h2 class="section-title">My <span class="accent">Journey</span></h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card glass">
+              <span class="timeline-year">2026</span>
+              <ul>
+                <li>Started B.Tech in Information Technology at PCCOE</li>
+                <li>Started developing LinkOra</li>
+                <li>Explored full-stack development</li>
+                <li>Started developing business management applications</li>
+                <li>Worked on EcoSwitch</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item timeline-future reveal">
+            <div class="timeline-dot future" aria-hidden="true"></div>
+            <div class="timeline-card glass dashed">
+              <span class="timeline-year muted">2027 →</span>
+              <p class="future-text">The journey continues — future milestones coming soon…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== CURRENTLY EXPLORING ====== -->
+    <section class="section" id="exploring">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">05. Exploring</span>
+          <h2 class="section-title">Currently <span class="accent">Exploring</span></h2>
+        </div>
+        <div class="explore-grid">
+          <div class="explore-card glass reveal"><span class="explore-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1 3 3.9 4 4 0 0 1-1 2.7 4 4 0 0 1-2 6.4V21a2 2 0 0 1-4 0V6a4 4 0 0 1 0-4Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 2a4 4 0 0 0-4 4v1a4 4 0 0 0-3 3.9 4 4 0 0 0 1 2.7 4 4 0 0 0 2 6.4V21a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.5"/></svg></span><h3>Artificial Intelligence</h3><p>Understanding how intelligent systems learn and make decisions.</p></div>
+          <div class="explore-card glass reveal"><span class="explore-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="m8 6-6 6 6 6M16 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Full-Stack Development</h3><p>Connecting beautiful frontends with powerful backends.</p></div>
+          <div class="explore-card glass reveal"><span class="explore-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M6.5 19a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 17.8 8.6 4.2 4.2 0 0 1 17.5 19h-11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><h3>Cloud Computing</h3><p>Deploying and scaling applications on modern cloud platforms.</p></div>
+          <div class="explore-card glass reveal"><span class="explore-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="8" ry="3" stroke="currentColor" stroke-width="1.6"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke="currentColor" stroke-width="1.6"/></svg></span><h3>Database Management</h3><p>Designing schemas and managing data that applications rely on.</p></div>
+          <div class="explore-card glass reveal"><span class="explore-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="m9 8-3 4 3 4M15 8l3 4-3 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Software Engineering</h3><p>Writing clean, maintainable and well-structured code.</p></div>
+          <div class="explore-card glass reveal"><span class="explore-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 19s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 7 3.5C19 14.6 12 19 12 19Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="1.5" fill="currentColor"/></svg></span><h3>UI / UX Design</h3><p>Crafting interfaces that feel intuitive and delightful.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== GITHUB ====== -->
+    <section class="section section-alt" id="github">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">06. GitHub</span>
+          <h2 class="section-title">On <span class="accent">GitHub</span></h2>
+          <p class="section-desc">Live data pulled directly from my GitHub profile.</p>
+        </div>
+
+        <div class="gh-profile glass reveal" id="ghProfile">
+          <div class="gh-left">
+            <img id="ghAvatar" src="" alt="" class="gh-avatar" hidden />
+            <div>
+              <h3 id="ghName">sujal74-cell</h3>
+              <p class="gh-handle">@sujal74-cell</p>
+              <div class="gh-stats" id="ghStats"></div>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            Visit GitHub Profile
+          </a>
+        </div>
+
+        <div class="gh-repos" id="ghRepos" aria-live="polite">
+          <p class="gh-loading">Loading repositories…</p>
+        </div>
+
+        <div class="gh-extra reveal">
+          <img src="https://ghchart.rshah.org/3B82F6/sujal74-cell" alt="Sujal Shah's GitHub contribution activity chart" class="gh-chart" loading="lazy" onerror="this.closest('.gh-extra').hidden=true" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== CERTIFICATIONS & ACHIEVEMENTS ====== -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">07. Milestones</span>
+          <h2 class="section-title">Certifications <span class="accent">&amp; Achievements</span></h2>
+        </div>
+        <div class="cert-grid">
+          <div class="cert-card glass reveal">
+            <span class="cert-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 13.5-2 7 5.5-3 5.5 3-2-7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            <h3>Technical Certifications</h3>
+            <p class="cert-empty">Certifications will be added here as I earn them.</p>
+          </div>
+          <div class="cert-card glass reveal">
+            <span class="cert-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 6H4v1a4 4 0 0 0 3 3.9M17 6h3v1a4 4 0 0 1-3 3.9" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <h3>Academic Achievements</h3>
+            <p class="cert-empty">Academic milestones will appear here soon.</p>
+          </div>
+          <div class="cert-card glass reveal">
+            <span class="cert-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.4l-5 5a1.5 1.5 0 1 0 2.1 2.1l5-5a4.5 4.5 0 0 0 6.4-6.4l-2.8 2.8-2.1-2.1 2.8-2.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+            <h3>Workshops</h3>
+            <p class="cert-empty">Workshops I attend will be listed here.</p>
+          </div>
+          <div class="cert-card glass reveal">
+            <span class="cert-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            <h3>Technical Events</h3>
+            <p class="cert-empty">Hackathons and tech events will show up here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">08. Contact</span>
+          <h2 class="section-title">Get In <span class="accent">Touch</span></h2>
+          <p class="section-desc">Have a project idea, an opportunity, or just want to say hi? My inbox is always open.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <a class="contact-item glass" href="mailto:your.email@example.com" id="contactEmail">
+              <span class="ci-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m3 7 9 6 9-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              <div><h3>Email</h3><p>your.email@example.com</p></div>
+            </a>
+            <a class="contact-item glass" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" id="contactLinkedin">
+              <span class="ci-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.2 8.3h4.6V24H.2V8.3Zm7.7 0h4.4v2.1h.1c.6-1.2 2.1-2.4 4.4-2.4 4.7 0 5.6 3.1 5.6 7.1V24h-4.6v-7.9c0-1.9 0-4.3-2.6-4.3s-3 2-3 4.1V24H7.9V8.3Z"/></svg></span>
+              <div><h3>LinkedIn</h3><p>Add your LinkedIn profile</p></div>
+            </a>
+            <a class="contact-item glass" href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer">
+              <span class="ci-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></span>
+              <div><h3>GitHub</h3><p>github.com/sujal74-cell</p></div>
+            </a>
+            <div class="contact-item glass">
+              <span class="ci-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <div><h3>Location</h3><p>Pune, Maharashtra, India</p></div>
+            </div>
+          </div>
+
+          <form class="contact-form glass reveal" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fName">Name</label>
+                <input type="text" id="fName" name="name" placeholder="Your name" required autocomplete="name" />
+                <span class="error-msg" id="errName"></span>
+              </div>
+              <div class="form-group">
+                <label for="fEmail">Email</label>
+                <input type="email" id="fEmail" name="email" placeholder="you@example.com" required autocomplete="email" />
+                <span class="error-msg" id="errEmail"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fSubject">Subject</label>
+              <input type="text" id="fSubject" name="subject" placeholder="What's this about?" required />
+              <span class="error-msg" id="errSubject"></span>
+            </div>
+            <div class="form-group">
+              <label for="fMessage">Message</label>
+              <textarea id="fMessage" name="message" rows="5" placeholder="Tell me about your idea…" required></textarea>
+              <span class="error-msg" id="errMessage"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+              Send Message
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m22 2-11 11M22 2l-7 20-4-9-9-4 20-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-name">SUJAL <span class="accent">SHAH</span></span>
+        <p class="footer-tagline">“Building Ideas Into Reality.”</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-social">
+        <a href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.2 8.3h4.6V24H.2V8.3Zm7.7 0h4.4v2.1h.1c.6-1.2 2.1-2.4 4.4-2.4 4.7 0 5.6 3.1 5.6 7.1V24h-4.6v-7.9c0-1.9 0-4.3-2.6-4.3s-3 2-3 4.1V24H7.9V8.3Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © 2026 Sujal Shah. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
