@@ -180,6 +180,36 @@
     revealObserver.observe(el);
   });
 
+  /* ---------------- Achievement score count-up ---------------- */
+  const achNums = document.querySelectorAll('.ach-num[data-count]');
+  if (achNums.length) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        countObserver.unobserve(el);
+        const target = parseFloat(el.dataset.count);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        if (reducedMotion || Number.isNaN(target)) {
+          el.textContent = target.toFixed(decimals);
+          return;
+        }
+        const duration = 1400;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3); // ease-out cubic
+          el.textContent = (target * eased).toFixed(decimals);
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target.toFixed(decimals);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.5 });
+    achNums.forEach((el) => countObserver.observe(el));
+  }
+
   /* ---------------- Scroll progress bar ---------------- */
   const progressBar = document.getElementById('scrollProgress');
   if (progressBar) {

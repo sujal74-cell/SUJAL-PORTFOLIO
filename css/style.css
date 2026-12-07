@@ -425,6 +425,111 @@ body.has-cursor .cursor-glow { opacity: 1; }
 .tool-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .skill-note { color: var(--text-2); font-size: 0.85rem; }
 
+/* ============ Academic Achievements ============ */
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.ach-card {
+  position: relative;
+  padding: 38px 30px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.ach-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(34, 34, 34, 0.1);
+  border-color: var(--gold);
+}
+.ach-icon {
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--gold);
+  margin-bottom: 20px;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+.ach-card:hover .ach-icon { transform: scale(1.08) rotate(-4deg); border-color: var(--gold); }
+.ach-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.ach-sub {
+  font-size: 0.82rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 20px;
+}
+.ach-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.ach-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ach-unit {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--gold);
+}
+.ach-note {
+  font-size: 0.85rem;
+  color: var(--text-2);
+  margin-top: auto;
+}
+
+/* Featured MHT-CET card — charcoal, echoes the contact section */
+.ach-featured {
+  background: var(--ink);
+  border: 1px solid rgba(182, 140, 85, 0.45);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 44px rgba(34, 34, 34, 0.22);
+}
+.ach-featured:hover {
+  border-color: var(--gold);
+  box-shadow: 0 22px 52px rgba(34, 34, 34, 0.3);
+}
+.ach-featured .ach-title { color: #F5F2EA; }
+.ach-featured .ach-sub { color: rgba(245, 242, 234, 0.55); }
+.ach-featured .ach-num { color: var(--gold); }
+.ach-featured .ach-note { color: rgba(245, 242, 234, 0.55); }
+.ach-featured .ach-icon {
+  color: var(--gold);
+  border-color: rgba(182, 140, 85, 0.5);
+  background: rgba(182, 140, 85, 0.08);
+}
+.ach-badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--gold);
+  padding: 5px 11px;
+  border-radius: 100px;
+}
+
 /* ============ Projects ============ */
 .badge {
   position: absolute; top: 14px; left: 14px; z-index: 2;
@@ -854,6 +959,8 @@ body.has-cursor .cursor-glow { opacity: 1; }
 
 @media (max-width: 860px) {
   .about-grid { grid-template-columns: 1fr; }
+  .ach-grid { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
+  .ach-featured { order: -1; }
   .about-side { position: static; }
   .photo-frame { margin-inline: auto; width: 100%; }
   .skills-grid { grid-template-columns: 1fr; }
