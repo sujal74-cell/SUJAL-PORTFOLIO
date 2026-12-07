@@ -180,6 +180,59 @@
     revealObserver.observe(el);
   });
 
+  /* ---------------- Scroll progress bar ---------------- */
+  const progressBar = document.getElementById('scrollProgress');
+  if (progressBar) {
+    const updateProgress = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      progressBar.style.width = max > 0 ? `${(h.scrollTop / max) * 100}%` : '0%';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* ---------------- Cursor glow follower ---------------- */
+  const cursorGlow = document.getElementById('cursorGlow');
+  if (cursorGlow && !prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
+    let gx = 0, gy = 0, cx = 0, cy = 0, glowRaf = null;
+    const renderGlow = () => {
+      cx += (gx - cx) * 0.12;
+      cy += (gy - cy) * 0.12;
+      cursorGlow.style.transform = `translate(${cx}px, ${cy}px)`;
+      glowRaf = Math.abs(gx - cx) + Math.abs(gy - cy) > 0.5 ? requestAnimationFrame(renderGlow) : null;
+    };
+    window.addEventListener('mousemove', (e) => {
+      gx = e.clientX; gy = e.clientY;
+      document.body.classList.add('has-cursor');
+      if (!glowRaf) glowRaf = requestAnimationFrame(renderGlow);
+    }, { passive: true });
+  }
+
+  /* ---------------- 3D tilt on project cards ---------------- */
+  if (!prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.project-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `rotateY(${px * 10}deg) rotateX(${py * -10}deg) translateY(-6px) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  }
+
+  /* ---------------- Ghost section titles ---------------- */
+  document.querySelectorAll('.section-head').forEach((head) => {
+    const title = head.querySelector('.section-title');
+    if (!title) return;
+    const ghost = document.createElement('span');
+    ghost.className = 'section-ghost';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.textContent = title.textContent.trim().split(/\s+/).pop();
+    head.prepend(ghost);
+  });
+
   /* ---------------- Spotlight hover (explore cards) ---------------- */
   document.querySelectorAll('.explore-card').forEach((card) => {
     card.addEventListener('mousemove', (e) => {
