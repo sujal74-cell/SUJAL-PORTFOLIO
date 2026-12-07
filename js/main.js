@@ -266,7 +266,7 @@
   /* ---------------- Contact form ---------------- */
   const form = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
-  const CONTACT_EMAIL = 'your.email@example.com'; // ← replace with your real email
+  const CONTACT_EMAIL = 'sujalshah220422@gmail.com';
 
   const validators = {
     name: (v) => v.trim().length >= 2 || 'Please enter your name (min 2 characters).',
