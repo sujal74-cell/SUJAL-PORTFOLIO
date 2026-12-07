@@ -25,7 +25,7 @@
         vx: (Math.random() - 0.5) * 0.35,
         vy: (Math.random() - 0.5) * 0.35,
         r: Math.random() * 1.8 + 0.6,
-        c: Math.random() > 0.72 ? '6,182,212' : '59,130,246',
+        c: Math.random() > 0.72 ? '34,34,34' : '182,140,85',
       }));
     };
 
@@ -39,7 +39,7 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.c},0.55)`;
+        ctx.fillStyle = `rgba(${p.c},0.4)`;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -50,7 +50,7 @@
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(59,130,246,${0.14 * (1 - dist / (120 * 120))})`;
+            ctx.strokeStyle = `rgba(34,34,34,${0.08 * (1 - dist / (120 * 120))})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -63,7 +63,7 @@
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(6,182,212,${0.12 * (1 - dist / (160 * 160))})`;
+            ctx.strokeStyle = `rgba(182,140,85,${0.14 * (1 - dist / (160 * 160))})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -291,7 +291,7 @@
           </div>
           <p class="repo-desc">${r.description ? escapeHtml(r.description) : 'No description provided.'}</p>
           <div class="repo-meta">
-            ${r.language ? `<span><span class="lang-dot" style="background:${LANG_COLORS[r.language] || '#3B82F6'}"></span>${r.language}</span>` : ''}
+            ${r.language ? `<span><span class="lang-dot" style="background:${LANG_COLORS[r.language] || '#B68C55'}"></span>${r.language}</span>` : ''}
             <span>★ ${r.stargazers_count}</span>
             <span>⑂ ${r.forks_count}</span>
           </div>
