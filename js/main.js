@@ -371,6 +371,61 @@
     setTimeout(() => { formStatus.textContent = ''; }, 6000);
   });
 
+  /* ---------------- Photo gallery lightbox ---------------- */
+  const lightbox = document.getElementById('lightbox');
+  if (lightbox) {
+    const lbImg = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    const items = [...document.querySelectorAll('.gallery-item')];
+    let current = 0;
+    let lastFocus = null;
+
+    const show = (i) => {
+      current = (i + items.length) % items.length;
+      const img = items[current].querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCaption.textContent = items[current].dataset.caption || '';
+    };
+
+    const open = (i) => {
+      lastFocus = document.activeElement;
+      show(i);
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      document.getElementById('lbClose').focus();
+    };
+
+    const close = () => {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    };
+
+    items.forEach((item, i) => item.addEventListener('click', () => open(i)));
+    document.getElementById('lbClose').addEventListener('click', close);
+    document.getElementById('lbPrev').addEventListener('click', () => show(current - 1));
+    document.getElementById('lbNext').addEventListener('click', () => show(current + 1));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(current - 1);
+      else if (e.key === 'ArrowRight') show(current + 1);
+    });
+
+    // swipe support
+    let touchX = null;
+    lightbox.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+      touchX = null;
+    }, { passive: true });
+  }
+
   /* ---------------- Resume button ---------------- */
   const resumeBtn = document.getElementById('resumeBtn');
   if (resumeBtn) {
