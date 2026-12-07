@@ -391,8 +391,33 @@ body.has-cursor .cursor-glow { opacity: 1; }
 }
 .meta-value { color: var(--white); font-weight: 500; font-size: 0.95rem; }
 
+/* About side column: photo + education */
+.about-side { display: flex; flex-direction: column; gap: 28px; position: sticky; top: 100px; }
+
+.photo-frame {
+  position: relative; border-radius: 24px; padding: 3px;
+  background: linear-gradient(var(--angle, 0deg), rgba(59, 130, 246, 0.95), rgba(6, 182, 212, 0.4), rgba(129, 140, 248, 0.8), rgba(59, 130, 246, 0.95)) border-box;
+  animation: borderSpin 6s linear infinite;
+  box-shadow: 0 18px 50px rgba(8, 11, 18, 0.6), 0 0 44px rgba(59, 130, 246, 0.25);
+  transition: transform var(--transition), box-shadow var(--transition);
+  max-width: 400px;
+}
+.photo-frame:hover { transform: translateY(-6px) rotate(-1deg) scale(1.015); box-shadow: 0 24px 60px rgba(8, 11, 18, 0.7), 0 0 70px rgba(6, 182, 212, 0.4); }
+.photo-frame img {
+  width: 100%; height: auto; display: block; border-radius: 21px;
+  aspect-ratio: 2 / 3; object-fit: cover;
+}
+.photo-chip {
+  position: absolute; left: 14px; bottom: 14px;
+  padding: 7px 15px; border-radius: 999px;
+  font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: #fff;
+  background: rgba(8, 11, 18, 0.65); border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
 /* Education card */
-.edu-card { padding: 36px; position: sticky; top: 100px; transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
+.edu-card { padding: 36px; transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
 .edu-card:hover { transform: translateY(-6px); border-color: rgba(59, 130, 246, 0.4); box-shadow: var(--glow); }
 .edu-icon {
   width: 54px; height: 54px; display: grid; place-items: center; color: var(--cyan);
@@ -851,7 +876,8 @@ body.has-cursor .cursor-glow { opacity: 1; }
 
 @media (max-width: 860px) {
   .about-grid { grid-template-columns: 1fr; }
-  .edu-card { position: static; }
+  .about-side { position: static; }
+  .photo-frame { margin-inline: auto; width: 100%; }
   .skills-grid { grid-template-columns: 1fr; }
   .cert-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
@@ -905,4 +931,5 @@ body.has-cursor .cursor-glow { opacity: 1; }
   .hero-grid { animation: none; }
   .cursor-glow { display: none; }
   .project-featured { animation: none; }
+  .photo-frame { animation: none; }
 }
