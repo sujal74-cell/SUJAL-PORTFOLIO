@@ -517,6 +517,49 @@ body.has-cursor .cursor-glow { opacity: 1; }
   border-color: rgba(182, 140, 85, 0.5);
   background: rgba(182, 140, 85, 0.08);
 }
+.ach-subjects {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin: 2px 0 16px;
+  padding: 0;
+}
+.ach-subject {
+  flex: 1;
+  max-width: 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 6px 9px;
+  border: 1px solid rgba(182, 140, 85, 0.3);
+  border-radius: 10px;
+  background: rgba(245, 242, 234, 0.04);
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+.ach-subject:hover {
+  border-color: var(--gold);
+  background: rgba(182, 140, 85, 0.12);
+  transform: translateY(-2px);
+}
+.ach-subject-label {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(245, 242, 234, 0.55);
+}
+.ach-subject-score {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #F5F2EA;
+  font-variant-numeric: tabular-nums;
+}
+.ach-subject:last-child .ach-subject-score { color: var(--gold); }
+
 .ach-badge {
   position: absolute;
   top: 14px; right: 14px;
