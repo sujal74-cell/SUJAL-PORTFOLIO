@@ -217,6 +217,7 @@ ul{list-style:none;padding:0}
   border-bottom-color:rgba(255,255,255,.08);
   color:var(--off);
 }
+.nav.is-dark .nav__logo-text{color:var(--off)}
 .nav.is-dark .nav__logo-text em{color:rgba(255,255,255,.45)}
 
 .nav__logo{display:inline-flex;align-items:center;gap:.7rem;flex:none}
