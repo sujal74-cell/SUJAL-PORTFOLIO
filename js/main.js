@@ -206,40 +206,25 @@
       }
     });
 
-    // active section via ScrollTrigger
-    if (hasGSAP && window.ScrollTrigger) {
-      // sections without their own nav item intentionally clear the highlight
-      const map = {
-        home: "#home",
-        "web-dev": "#web-dev",
-        "app-dev": "#app-dev",
-        uiux: "#uiux",
-        story: "#story",
-        projects: "#projects",
-        contact: "#contact",
-        programming: null,
-        education: null,
-        doors: null,
-      };
-      Object.entries(map).forEach(([id, linkHash]) => {
-        const sec = document.getElementById(id);
-        if (!sec) return;
-        ScrollTrigger.create({
-          trigger: sec,
-          start: "top 45%",
-          end: "bottom 45%",
-          onToggle: (self) => {
-            if (!self.isActive) return;
-            links.forEach((l) =>
-              l.classList.toggle(
-                "is-active",
-                linkHash !== null && l.getAttribute("href") === linkHash
-              )
-            );
-          },
-        });
+    // active section — any nav item whose target spans the viewport anchor
+    const navTargets = links
+      .map((l) => ({ link: l, hash: l.getAttribute("href") }))
+      .filter((t) => t.hash && t.hash.startsWith("#") && document.querySelector(t.hash));
+
+    const setActive = () => {
+      const anchor = window.innerHeight * 0.38;
+      let hit = null;
+      navTargets.forEach((t) => {
+        const el = document.querySelector(t.hash);
+        const r = el.getBoundingClientRect();
+        if (r.top <= anchor && r.bottom > anchor) hit = t.link;
       });
-    }
+      links.forEach((l) => l.classList.toggle("is-active", l === hit));
+    };
+
+    setActive();
+    window.addEventListener("scroll", setActive, { passive: true });
+    window.addEventListener("resize", setActive);
   })();
 
   /* ---------------------------------------------------------
