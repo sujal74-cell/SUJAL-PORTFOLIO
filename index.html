@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sujal Shah — Information Technology Student & Aspiring Software Developer</title>
+  <title>Sujal Shah — Information Technology Student &amp; Web Developer</title>
 
   <!-- SEO -->
-  <meta name="description" content="Portfolio of Sujal Shah, Information Technology engineering student at PCCOE Pune. Web developer, software developer and technology enthusiast building ideas into reality." />
-  <meta name="keywords" content="Sujal Shah, PCCOE, Information Technology, Web Developer, Software Developer, Portfolio, Pune" />
+  <meta name="description" content="Portfolio of Sujal Shah — first-year Information Technology student at PCCOE Pune. Web development, programming fundamentals and the LinkOra project." />
+  <meta name="keywords" content="Sujal Shah, PCCOE, Information Technology, Web Developer, Portfolio, Pune, LinkOra" />
   <meta name="author" content="Sujal Shah" />
-  <meta name="theme-color" content="#F5F2EA" />
+  <meta name="theme-color" content="#F4F0E7" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Sujal Shah — Portfolio" />
-  <meta property="og:description" content="Building Ideas Into Reality. IT engineering student at PCCOE, Pune." />
+  <meta property="og:description" content="Building, learning, creating. IT student at PCCOE, Pune." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/projects/linkora.png" />
 
@@ -22,798 +22,972 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/doors.css" />
 </head>
-<body>
+<body class="is-loading">
   <a class="skip-link" href="#main">Skip to main content</a>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-  <!-- ====== NAVBAR ====== -->
-  <header class="navbar" id="navbar">
-    <nav class="nav-inner container" aria-label="Main navigation">
-      <a href="#home" class="nav-logo" aria-label="Sujal Shah — home">
-        <img src="assets/logo.png" alt="Sujal" class="logo-img" width="577" height="160" />
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__grain"></div>
+    <div class="preloader__inner">
+      <span class="preloader__name">Sujal&nbsp;Shah</span>
+      <div class="preloader__meta">
+        <span class="preloader__tag">PORTFOLIO — 2026</span>
+        <span class="preloader__count" id="preloaderCount">00</span>
+      </div>
+      <div class="preloader__bar"><span id="preloaderFill"></span></div>
+    </div>
+  </div>
+
+  <!-- ============ CHROME ============ -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#home" class="nav__logo" aria-label="Sujal Shah — back to top">
+        <span class="nav__logo-mark">S</span>
+        <span class="nav__logo-text">Sujal Shah<em>Portfolio</em></span>
       </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#journey" class="nav-link">Journey</a></li>
-        <li><a href="#github" class="nav-link">GitHub</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-        <li><a href="assets/resume.pdf" class="btn btn-sm btn-outline nav-resume" id="resumeBtn" download>Resume</a></li>
-      </ul>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
+
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#home" class="nav__link is-active">Home</a>
+        <a href="#web-dev" class="nav__link">Web Development</a>
+        <a href="#app-dev" class="nav__link">App Development</a>
+        <a href="#uiux" class="nav__link">UI/UX Design</a>
+        <a href="#story" class="nav__link">My Story</a>
+        <a href="#projects" class="nav__link">Projects</a>
+        <a href="#contact" class="nav__link nav__link--cta">Contact</a>
+      </nav>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
       </button>
-    </nav>
+    </div>
   </header>
 
   <main id="main">
 
-    <!-- ====== HERO ====== -->
-    <section class="hero" id="home">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <canvas id="particles" aria-hidden="true"></canvas>
-      <div class="hero-orbs" aria-hidden="true">
-        <span class="orb orb-1"></span>
-        <span class="orb orb-2"></span>
-        <span class="orb orb-3"></span>
-      </div>
-      <div class="floating-icons" aria-hidden="true">
-        <span class="f-icon" style="--d:0s;   --x:8%;  --y:22%">&lt;/&gt;</span>
-        <span class="f-icon" style="--d:1.2s; --x:85%; --y:18%">{ }</span>
-        <span class="f-icon" style="--d:2.4s; --x:12%; --y:72%">#</span>
-        <span class="f-icon" style="--d:0.8s; --x:88%; --y:66%">⌘</span>
-        <span class="f-icon" style="--d:1.8s; --x:75%; --y:40%">λ</span>
-        <span class="f-icon" style="--d:2.9s; --x:20%; --y:45%">∑</span>
-      </div>
+    <!-- ================================================================
+         HERO
+    ================================================================= -->
+    <section class="hero" id="home" data-theme="light">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__arc" aria-hidden="true"></div>
 
-      <div class="hero-content container">
-        <p class="hero-badge reveal-up" style="--delay:0s"><span class="pulse-dot" aria-hidden="true"></span> Open to ideas, teams &amp; opportunities</p>
-        <p class="hero-hello reveal-up" style="--delay:.1s">HELLO, I'M</p>
-        <h1 class="hero-name" aria-label="Sujal Shah">
-          <span class="name-line">
-            <span class="char">S</span><span class="char">U</span><span class="char">J</span><span class="char">A</span><span class="char">L</span>
-            <span class="char space"> </span>
-            <span class="char accent-c">S</span><span class="char accent-c">H</span><span class="char accent-c">A</span><span class="char accent-c">H</span>
-          </span>
-        </h1>
-        <p class="hero-sub reveal-up" style="--delay:.9s">Information Technology Student <span class="divider">|</span> Aspiring Software Developer</p>
-        <p class="hero-typing reveal-up" style="--delay:1.1s" aria-live="polite">
-          <span class="typing-prefix">I am a&nbsp;</span><span id="typingText" class="typing-text"></span><span class="cursor" aria-hidden="true">|</span>
-        </p>
-        <div class="hero-cta reveal-up" style="--delay:1.3s">
-          <a href="#projects" class="btn btn-primary">Explore My Projects
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+      <div class="hero__inner section-pad">
+        <div class="hero__left">
+          <p class="eyebrow hero__eyebrow">
+            <span class="eyebrow__dot"></span>
+            Pune, India — Information Technology
+          </p>
+
+          <h1 class="hero__title">
+            <span class="line"><span class="line__i">Hi, I'm</span></span>
+            <span class="line"><span class="line__i">Sujal<span class="dot">.</span></span></span>
+          </h1>
+
+          <div class="hero__identity reveal-up">
+            <span class="hero__iam">I am a</span>
+
+            <div class="notebook" id="notebook">
+              <div class="notebook__coil" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="notebook__paper">
+                <span class="notebook__margin" aria-hidden="true"></span>
+                <div class="notebook__words" aria-live="polite">
+                  <span class="notebook__word is-active">IT Student</span>
+                  <span class="notebook__word">Web Developer</span>
+                  <span class="notebook__word">Programmer</span>
+                  <span class="notebook__word">Tech Enthusiast</span>
+                </div>
+                <span class="notebook__rule" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <p class="hero__copy reveal-up">
+            First-year IT engineering student at PCCOE. I build small things for the web,
+            study the fundamentals deeply, and care a lot about how things feel.
+          </p>
+
+          <div class="hero__actions reveal-up">
+            <a href="#contact" class="btn btn--ink magnetic">
+              <span>Let's Connect</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a href="#projects" class="btn btn--ghost magnetic">
+              <span>Explore My Work</span>
+            </a>
+          </div>
+
+          <div class="hero__meta reveal-up">
+            <div><span class="k">College</span><span class="v">PCCOE, Pune</span></div>
+            <div><span class="k">Branch</span><span class="v">Information Technology</span></div>
+            <div><span class="k">Graduating</span><span class="v">2030</span></div>
+          </div>
         </div>
-        <p class="hero-tagline reveal-up" style="--delay:1.5s">“Building Ideas Into Reality.”</p>
+
+        <div class="hero__right">
+          <div class="portrait" id="portrait">
+            <div class="portrait__frame">
+              <img src="assets/profile.jpg" alt="Sujal Shah" width="540" height="810" class="portrait__img" id="portraitImg" />
+              <span class="portrait__wash" aria-hidden="true"></span>
+            </div>
+            <span class="portrait__ring" aria-hidden="true"></span>
+            <span class="portrait__caption">Building <b>•</b> Learning <b>•</b> Creating</span>
+            <span class="portrait__badge" aria-hidden="true">SS</span>
+          </div>
+          <span class="hero__side-note" aria-hidden="true">SCROLL TO EXPLORE</span>
+        </div>
       </div>
 
-      <a href="#about" class="scroll-hint" aria-label="Scroll to About section">
-        <span class="mouse"><span class="wheel"></span></span>
-      </a>
+      <div class="hero__foot" aria-hidden="true">
+        <span>EST. 2026 — PUNE</span>
+        <span class="hero__foot-line"></span>
+        <span>BUILDING IN PUBLIC</span>
+      </div>
     </section>
 
-    <!-- ====== TECH MARQUEE ====== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Python</span><i>✦</i><span>Supabase</span><i>✦</i><span>Git</span><i>✦</i><span>GitHub</span><i>✦</i><span>Vercel</span><i>✦</i><span>AI</span><i>✦</i><span>UI / UX</span><i>✦</i>
-        <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Python</span><i>✦</i><span>Supabase</span><i>✦</i><span>Git</span><i>✦</i><span>GitHub</span><i>✦</i><span>Vercel</span><i>✦</i><span>AI</span><i>✦</i><span>UI / UX</span><i>✦</i>
+    <!-- ================================================================
+         TRANSITION
+    ================================================================= -->
+    <div class="threshold" data-theme="light" aria-hidden="true">
+      <div class="threshold__inner">
+        <span class="threshold__eyebrow">THE CINEMATIC PART</span>
+        <p class="threshold__line"><span>Every direction starts</span></p>
+        <p class="threshold__line"><span>with a door.</span></p>
       </div>
     </div>
 
-    <!-- ====== ABOUT ====== -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">01. About</span>
-          <h2 class="section-title">About <span class="accent">Me</span></h2>
+    <!-- ================================================================
+         DOORS
+    ================================================================= -->
+    <section class="doors" id="doors" data-theme="dark">
+      <div class="doors__halo" aria-hidden="true"></div>
+
+      <div class="section-pad">
+        <div class="doors__head">
+          <p class="eyebrow eyebrow--dark"><span class="eyebrow__dot"></span> Four doors, four directions</p>
+          <h2 class="display doors__title" data-reveal-lines>
+            <span class="line"><span class="line__i">Magic happens</span></span>
+            <span class="line"><span class="line__i">behind the <em>doors.</em></span></span>
+          </h2>
+          <p class="doors__sub">Four rooms. Each one shows a different side of what I'm building.
+            <span class="doors__hint">Move your cursor — then open one.</span>
+          </p>
         </div>
-        <div class="about-grid">
-          <div class="about-text reveal">
-            <p class="about-lead">I'm <strong>Sujal Shah</strong>, an Information Technology engineering student at <strong>PCCOE, Pune</strong>. I'm passionate about technology, programming and developing innovative digital solutions.</p>
-            <div class="trait-chips" aria-label="Five words that describe me">
-              <span class="trait-chip">Curious</span>
-              <span class="trait-chip">Calm</span>
-              <span class="trait-chip">Hardworking</span>
-              <span class="trait-chip">Friendly</span>
-              <span class="trait-chip">Focused</span>
+
+        <div class="doors__row" id="doorsRow">
+
+          <!-- DOOR 01 -->
+          <article class="door" data-door-target="#web-dev" style="--door:#1b3f86; --door-deep:#0a1d44; --door-hi:#3763ad;">
+            <div class="door__scene">
+              <div class="door__wrap">
+                <div class="door__jamb">
+                  <div class="door__room">
+                    <span class="door__room-glow"></span>
+                    <span class="door__room-label">Enter<span>→</span></span>
+                  </div>
+                </div>
+
+                <div class="door__leaf">
+                  <div class="door__face">
+                    <span class="door__grain"></span>
+                    <span class="door__sheen"></span>
+                    <span class="door__panel door__panel--a"></span>
+                    <span class="door__panel door__panel--b"></span>
+                    <span class="door__panel door__panel--c"></span>
+
+                    <span class="door__plate">
+                      <span class="door__plate-num">01</span>
+                      <span class="door__plate-name">Web<br />Development</span>
+                    </span>
+
+                    <span class="door__hinge door__hinge--t"></span>
+                    <span class="door__hinge door__hinge--m"></span>
+                    <span class="door__hinge door__hinge--b"></span>
+
+                    <span class="door__handle">
+                      <span class="door__rose"></span>
+                      <span class="door__knob"></span>
+                    </span>
+                    <span class="door__keyhole"><span></span></span>
+                  </div>
+                  <div class="door__back"></div>
+                </div>
+                <div class="door__shadow" aria-hidden="true"></div>
+              </div>
             </div>
-            <p>I enjoy transforming ideas into practical applications that solve real-world problems. My interests include web development, artificial intelligence, database management and software engineering. I believe in learning by building and continuously improving my technical skills.</p>
-            <p>An ambivert by nature — calm and focused when I'm deep in work, cheerful and talkative around the people I know. I'm at my best in group projects, and friends usually describe me as the helpful one in the room.</p>
-            <ul class="about-points">
-              <li>Currently pursuing B.Tech in Information Technology</li>
-              <li>Studying at PCCOE, Pune</li>
-              <li>Strong at maths &amp; problem solving — sharpened by daily practice</li>
-              <li>Team player — at my best in group projects</li>
-              <li>Passionate about building real-world applications</li>
-              <li>Exploring AI and modern technologies</li>
-              <li>Capturing photos &amp; videos — telling stories through the lens</li>
+            <button class="door__trigger" type="button" aria-label="Open the Web Development door">
+              <span class="door__cap-num">01</span>
+              <span class="door__cap-name">Web Development</span>
+              <span class="door__cap-arrow">↗</span>
+            </button>
+          </article>
+
+          <!-- DOOR 02 -->
+          <article class="door" data-door-target="#programming" style="--door:#3a2168; --door-deep:#180a34; --door-hi:#5b3b96;">
+            <div class="door__scene">
+              <div class="door__wrap">
+                <div class="door__jamb">
+                  <div class="door__room">
+                    <span class="door__room-glow"></span>
+                    <span class="door__room-label">Enter<span>→</span></span>
+                  </div>
+                </div>
+
+                <div class="door__leaf">
+                  <div class="door__face">
+                    <span class="door__grain"></span>
+                    <span class="door__sheen"></span>
+                    <span class="door__panel door__panel--a"></span>
+                    <span class="door__panel door__panel--b"></span>
+                    <span class="door__panel door__panel--c"></span>
+
+                    <span class="door__plate">
+                      <span class="door__plate-num">02</span>
+                      <span class="door__plate-name">Programming</span>
+                    </span>
+
+                    <span class="door__hinge door__hinge--t"></span>
+                    <span class="door__hinge door__hinge--m"></span>
+                    <span class="door__hinge door__hinge--b"></span>
+
+                    <span class="door__handle">
+                      <span class="door__rose"></span>
+                      <span class="door__knob"></span>
+                    </span>
+                    <span class="door__keyhole"><span></span></span>
+                  </div>
+                  <div class="door__back"></div>
+                </div>
+                <div class="door__shadow" aria-hidden="true"></div>
+              </div>
+            </div>
+            <button class="door__trigger" type="button" aria-label="Open the Programming door">
+              <span class="door__cap-num">02</span>
+              <span class="door__cap-name">Programming</span>
+              <span class="door__cap-arrow">↗</span>
+            </button>
+          </article>
+
+          <!-- DOOR 03 -->
+          <article class="door" data-door-target="#projects" style="--door:#0e6045; --door-deep:#04301f; --door-hi:#1f8a66;">
+            <div class="door__scene">
+              <div class="door__wrap">
+                <div class="door__jamb">
+                  <div class="door__room">
+                    <span class="door__room-glow"></span>
+                    <span class="door__room-label">Enter<span>→</span></span>
+                  </div>
+                </div>
+
+                <div class="door__leaf">
+                  <div class="door__face">
+                    <span class="door__grain"></span>
+                    <span class="door__sheen"></span>
+                    <span class="door__panel door__panel--a"></span>
+                    <span class="door__panel door__panel--b"></span>
+                    <span class="door__panel door__panel--c"></span>
+
+                    <span class="door__plate">
+                      <span class="door__plate-num">03</span>
+                      <span class="door__plate-name">My<br />Projects</span>
+                    </span>
+
+                    <span class="door__hinge door__hinge--t"></span>
+                    <span class="door__hinge door__hinge--m"></span>
+                    <span class="door__hinge door__hinge--b"></span>
+
+                    <span class="door__handle">
+                      <span class="door__rose"></span>
+                      <span class="door__knob"></span>
+                    </span>
+                    <span class="door__keyhole"><span></span></span>
+                  </div>
+                  <div class="door__back"></div>
+                </div>
+                <div class="door__shadow" aria-hidden="true"></div>
+              </div>
+            </div>
+            <button class="door__trigger" type="button" aria-label="Open the My Projects door">
+              <span class="door__cap-num">03</span>
+              <span class="door__cap-name">My Projects</span>
+              <span class="door__cap-arrow">↗</span>
+            </button>
+          </article>
+
+          <!-- DOOR 04 -->
+          <article class="door" data-door-target="#story" style="--door:#a9501f; --door-deep:#4d210b; --door-hi:#d0723a;">
+            <div class="door__scene">
+              <div class="door__wrap">
+                <div class="door__jamb">
+                  <div class="door__room">
+                    <span class="door__room-glow"></span>
+                    <span class="door__room-label">Enter<span>→</span></span>
+                  </div>
+                </div>
+
+                <div class="door__leaf">
+                  <div class="door__face">
+                    <span class="door__grain"></span>
+                    <span class="door__sheen"></span>
+                    <span class="door__panel door__panel--a"></span>
+                    <span class="door__panel door__panel--b"></span>
+                    <span class="door__panel door__panel--c"></span>
+
+                    <span class="door__plate">
+                      <span class="door__plate-num">04</span>
+                      <span class="door__plate-name">My<br />Story</span>
+                    </span>
+
+                    <span class="door__hinge door__hinge--t"></span>
+                    <span class="door__hinge door__hinge--m"></span>
+                    <span class="door__hinge door__hinge--b"></span>
+
+                    <span class="door__handle">
+                      <span class="door__rose"></span>
+                      <span class="door__knob"></span>
+                    </span>
+                    <span class="door__keyhole"><span></span></span>
+                  </div>
+                  <div class="door__back"></div>
+                </div>
+                <div class="door__shadow" aria-hidden="true"></div>
+              </div>
+            </div>
+            <button class="door__trigger" type="button" aria-label="Open the My Story door">
+              <span class="door__cap-num">04</span>
+              <span class="door__cap-name">My Story</span>
+              <span class="door__cap-arrow">↗</span>
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WEB DEVELOPMENT
+    ================================================================= -->
+    <section class="panel panel--dark webdev" id="web-dev" data-theme="dark">
+      <div class="section-pad">
+        <header class="panel__head">
+          <p class="eyebrow eyebrow--dark"><span class="eyebrow__dot"></span> 01 — Web Development</p>
+          <h2 class="display" data-reveal-lines>
+            <span class="line"><span class="line__i">I like building</span></span>
+            <span class="line"><span class="line__i">for the browser<em>.</em></span></span>
+          </h2>
+          <p class="panel__lede">
+            Started with plain HTML and never stopped being curious about the layer underneath.
+            Here's exactly where I am — no inflated claims, just what I actually work with.
+          </p>
+        </header>
+
+        <div class="webdev__grid">
+          <article class="wcard">
+            <div class="wcard__visual wcard__visual--html" aria-hidden="true">
+              <span class="tagmark">&lt;</span>
+              <span class="tagmark tagmark--slash">/</span>
+              <span class="tagmark">&gt;</span>
+            </div>
+            <div class="wcard__body">
+              <span class="wcard__num">01</span>
+              <h3>HTML</h3>
+              <p>Semantic structure, forms, accessibility basics. The skeleton of every page I build.</p>
+            </div>
+          </article>
+
+          <article class="wcard">
+            <div class="wcard__visual wcard__visual--layers" aria-hidden="true">
+              <span class="sheet"></span>
+              <span class="sheet"></span>
+              <span class="sheet"></span>
+            </div>
+            <div class="wcard__body">
+              <span class="wcard__num">02</span>
+              <h3>Basic Web Development</h3>
+              <p>HTML, CSS and a bit of JavaScript working together — structure, style, behaviour.</p>
+            </div>
+          </article>
+
+          <article class="wcard">
+            <div class="wcard__visual wcard__visual--responsive" aria-hidden="true">
+              <span class="device"></span>
+              <span class="device"></span>
+              <span class="device"></span>
+            </div>
+            <div class="wcard__body">
+              <span class="wcard__num">03</span>
+              <h3>Responsive Design</h3>
+              <p>Fluid layouts, flexible type and layouts that respect the screen they land on.</p>
+            </div>
+          </article>
+
+          <article class="wcard">
+            <div class="wcard__visual wcard__visual--browser" aria-hidden="true">
+              <span class="browser">
+                <span class="browser__bar"><i></i><i></i><i></i></span>
+                <span class="browser__lines"><b></b><b></b><b></b><b></b></span>
+              </span>
+            </div>
+            <div class="wcard__body">
+              <span class="wcard__num">04</span>
+              <h3>Website Development</h3>
+              <p>Turning an idea and a sketch into a live site that someone can actually open.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="webdev__strip">
+          <span class="webdev__strip-label">TOOLKIT</span>
+          <ul class="chips">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>Git &amp; GitHub</li><li>Supabase</li><li>Vercel</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PROGRAMMING
+    ================================================================= -->
+    <section class="panel panel--dark programming" id="programming" data-theme="dark">
+      <div class="section-pad">
+        <div class="programming__grid">
+          <div class="programming__left">
+            <p class="eyebrow eyebrow--dark"><span class="eyebrow__dot"></span> 02 — Programming</p>
+            <h2 class="display" data-reveal-lines>
+              <span class="line"><span class="line__i">Logic is the</span></span>
+              <span class="line"><span class="line__i">quiet craft<em>.</em></span></span>
+            </h2>
+            <p class="panel__lede">
+              Python is where I think out loud. I'm building a real foundation — variables to functions,
+              loops to problem decomposition — and using it to solve small problems properly.
+            </p>
+
+            <ul class="skill-list">
+              <li class="skill-list__item">
+                <span class="skill-list__idx">01</span>
+                <div>
+                  <h3>Python</h3>
+                  <p>Comfortable with syntax, data structures, functions and file basics.</p>
+                </div>
+              </li>
+              <li class="skill-list__item">
+                <span class="skill-list__idx">02</span>
+                <div>
+                  <h3>Programming Fundamentals</h3>
+                  <p>Control flow, logic building, clean naming and readable code.</p>
+                </div>
+              </li>
+              <li class="skill-list__item">
+                <span class="skill-list__idx">03</span>
+                <div>
+                  <h3>Problem Solving</h3>
+                  <p>Breaking a problem down before touching the keyboard.</p>
+                </div>
+              </li>
             </ul>
-            <div class="about-meta">
-              <div class="meta-item"><span class="meta-label">Location</span><span class="meta-value">Pune, Maharashtra, India</span></div>
-              <div class="meta-item"><span class="meta-label">Degree</span><span class="meta-value">B.Tech — Information Technology</span></div>
-              <div class="meta-item"><span class="meta-label">Graduation</span><span class="meta-value">Expected 2030</span></div>
-            </div>
           </div>
 
-          <div class="about-side">
-            <!-- Profile photo -->
-            <div class="photo-frame reveal">
-              <img src="assets/profile.jpg" alt="Sujal Shah smiling, standing in front of a waterfall" width="533" height="800" />
-              <span class="photo-chip" aria-hidden="true">📍 That's me!</span>
-            </div>
-
-          <!-- Education card -->
-          <aside class="edu-card glass reveal" id="education" aria-label="Education">
-            <div class="edu-icon" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="m12 3 10 5-10 5L2 8l10-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 10.5V15c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5" stroke="currentColor" stroke-width="1.6"/><path d="M22 8v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </div>
-            <h3 class="edu-heading">Education</h3>
-            <div class="edu-body">
-              <h4>Pimpri Chinchwad College of Engineering <span class="accent">(PCCOE)</span></h4>
-              <p class="edu-degree">B.Tech — Information Technology</p>
-              <div class="edu-row">
-                <span class="chip chip-blue">2026 – 2030</span>
-                <span class="chip">Pune, Maharashtra</span>
+          <div class="programming__right">
+            <div class="code-window" id="codeWindow">
+              <div class="code-window__bar">
+                <span class="code-window__dots"><i></i><i></i><i></i></span>
+                <span class="code-window__file">build.py</span>
+                <span class="code-window__lang">python</span>
               </div>
-              <p class="edu-note">First-year engineering student focused on strong fundamentals in programming, problem solving and modern software development.</p>
+              <div class="code-window__body">
+<pre><code><span class="c-com"># what I'm learning, in code</span>
+<span class="c-key">class</span> <span class="c-cls">Sujal</span>:
+    <span class="c-key">def</span> <span class="c-fn">__init__</span>(self):
+        self.college = <span class="c-str">"PCCOE, Pune"</span>
+        self.branch  = <span class="c-str">"Information Technology"</span>
+        self.year    = <span class="c-num">1</span>
+        self.skills  = [<span class="c-str">"HTML"</span>, <span class="c-str">"Python"</span>, <span class="c-str">"Web Basics"</span>]
+
+    <span class="c-key">def</span> <span class="c-fn">learn</span>(self, topic):
+        <span class="c-key">while</span> <span class="c-bool">True</span>:
+            practice(topic)
+            <span class="c-key">if</span> understood(topic):
+                <span class="c-key">break</span>
+
+    <span class="c-key">def</span> <span class="c-fn">build</span>(self, idea):
+        <span class="c-key">return</span> <span class="c-fn">ship</span>(idea)  <span class="c-com"># LinkOra was here</span></code></pre>
+                <span class="code-window__caret" id="codeCaret" aria-hidden="true"></span>
+              </div>
+              <div class="code-window__foot">
+                <span><i class="status-dot"></i> learning in progress</span>
+                <span>Ln 18, Col 40</span>
+              </div>
+            </div>
+            <p class="programming__note">Still early. Still curious. That's the honest version.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         APP DEVELOPMENT
+    ================================================================= -->
+    <section class="panel panel--dark appdev" id="app-dev" data-theme="dark">
+      <div class="section-pad">
+        <div class="appdev__grid">
+          <div class="appdev__copy">
+            <p class="eyebrow eyebrow--dark"><span class="eyebrow__dot"></span> 03 — App Development</p>
+            <h2 class="display" data-reveal-lines>
+              <span class="line"><span class="line__i">The next room</span></span>
+              <span class="line"><span class="line__i">I'm walking into<em>.</em></span></span>
+            </h2>
+            <p class="panel__lede">
+              I'm interested in how apps are structured — screens, state, and the small details that make
+              them feel instant. This is a direction I'm exploring, not a claim of experience.
+              Right now my work lives on the web, and the web is teaching me the fundamentals that apps are built on.
+            </p>
+            <ul class="mini-list">
+              <li><span>Curious about</span> mobile app fundamentals &amp; UI patterns</li>
+              <li><span>Practising</span> component thinking and clean state</li>
+              <li><span>Starting point</span> web technologies, then cross-platform</li>
+            </ul>
+            <a href="#projects" class="link-arrow magnetic">See what I've built <span>→</span></a>
+          </div>
+
+          <div class="appdev__visual" aria-hidden="true">
+            <div class="phone">
+              <span class="phone__notch"></span>
+              <div class="phone__screen">
+                <span class="phone__status"><i></i>9:41<i class="phone__battery"></i></span>
+                <span class="phone__title">Explore</span>
+                <div class="phone__card"><span class="ph-line w60"></span><span class="ph-line w40"></span><span class="ph-chip"></span></div>
+                <div class="phone__card"><span class="ph-line w50"></span><span class="ph-line w70"></span><span class="ph-chip"></span></div>
+                <div class="phone__card"><span class="ph-line w45"></span><span class="ph-line w60"></span><span class="ph-chip"></span></div>
+              </div>
+            </div>
+            <span class="appdev__glow"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         UI / UX
+    ================================================================= -->
+    <section class="panel panel--dark uiux" id="uiux" data-theme="dark">
+      <div class="section-pad">
+        <div class="uiux__grid">
+          <div class="uiux__visual" aria-hidden="true">
+            <div class="wire">
+              <span class="wire__nav"></span>
+              <span class="wire__hero"></span>
+              <span class="wire__cols"><i></i><i></i><i></i></span>
+              <span class="wire__line w70"></span>
+              <span class="wire__line w40"></span>
+              <span class="wire__grid"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="swatches">
+              <span style="--sw:#f4f0e7"></span>
+              <span style="--sw:#c8a165"></span>
+              <span style="--sw:#1b3f86"></span>
+              <span style="--sw:#0e6045"></span>
+              <span style="--sw:#a9501f"></span>
+            </div>
+            <div class="uiux__cursor">S</div>
+          </div>
+
+          <div class="uiux__copy">
+            <p class="eyebrow eyebrow--dark"><span class="eyebrow__dot"></span> 04 — UI/UX Design</p>
+            <h2 class="display" data-reveal-lines>
+              <span class="line"><span class="line__i">Design is how</span></span>
+              <span class="line"><span class="line__i">it makes you feel<em>.</em></span></span>
+            </h2>
+            <p class="panel__lede">
+              I care about spacing, rhythm, hierarchy and the tiny motion that tells you something worked.
+              I'm learning design by rebuilding interfaces I admire and paying attention to why they feel right.
+            </p>
+            <ul class="mini-list">
+              <li><span>Interested in</span> interface craft &amp; typography</li>
+              <li><span>Practising</span> layout systems, hierarchy, micro-interactions</li>
+              <li><span>Belief</span> clarity is the most premium feature</li>
+            </ul>
+            <a href="#contact" class="link-arrow magnetic">Design something with me <span>→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STORY / TIMELINE
+    ================================================================= -->
+    <section class="story" id="story" data-theme="dark">
+      <div class="section-pad">
+        <header class="story__head">
+          <p class="eyebrow eyebrow--dark"><span class="eyebrow__dot"></span> 05 — My Story</p>
+          <h2 class="display story__title" data-reveal-lines>
+            <span class="line"><span class="line__i">Let's go back</span></span>
+            <span class="line"><span class="line__i">in time<em>.</em></span></span>
+          </h2>
+        </header>
+
+        <div class="story__grid">
+          <aside class="story__year-col">
+            <div class="story__year-sticky">
+              <div class="year" id="timelineYear" aria-live="polite">
+                <span class="year__text" data-year="2025">2025</span>
+                <span class="year__ghost" aria-hidden="true">2025</span>
+              </div>
+              <p class="year__label" id="timelineLabel">School years</p>
+              <div class="year__progress">
+                <span class="year__progress-fill" id="yearProgress"></span>
+              </div>
+              <p class="year__aside">Four chapters.<br />Scroll through them.</p>
             </div>
           </aside>
+
+          <div class="story__timeline" id="timeline">
+
+            <!-- EDIT: milestones below are easy to extend — copy one block -->
+            <article class="milestone" data-year="2025" data-label="School years" data-ghost="2025">
+              <span class="milestone__dot"></span>
+              <span class="milestone__date">Before 2026</span>
+              <h3>School education &amp; the academic run</h3>
+              <p>
+                Ten years of school, two board exams and one entrance test. 91% in 10th,
+                82% in 12th and a 97.57 percentile in MHT-CET — the numbers that quietly opened
+                the next door.
+              </p>
+              <ul class="milestone__tags"><li>10th — 91%</li><li>12th — 82%</li><li>MHT-CET — 97.57</li></ul>
+            </article>
+
+            <article class="milestone" data-year="2026" data-label="The beginning" data-ghost="2026">
+              <span class="milestone__dot"></span>
+              <span class="milestone__date">2026</span>
+              <h3>Engineering begins at PCCOE, Pune</h3>
+              <p>
+                Joined Pimpri Chinchwad College of Engineering as a first-year Information
+                Technology student. New city, new people, a new way of thinking about problems.
+              </p>
+              <ul class="milestone__tags"><li>PCCOE</li><li>Information Technology</li></ul>
+            </article>
+
+            <article class="milestone" data-year="2026" data-label="Exploration" data-ghost="2026">
+              <span class="milestone__dot"></span>
+              <span class="milestone__date">2026 onwards</span>
+              <h3>Learning web development &amp; building LinkOra</h3>
+              <p>
+                Started with HTML, moved into CSS and JavaScript, picked up Python fundamentals —
+                then put it all into a real product: LinkOra, a team-matching platform for students.
+              </p>
+              <ul class="milestone__tags"><li>HTML &amp; CSS</li><li>Python</li><li>LinkOra</li></ul>
+            </article>
+
+            <!-- EDIT: future milestone — replace the copy below whenever something new happens -->
+            <article class="milestone milestone--future" data-year="2030" data-label="What's next" data-ghost="2030">
+              <span class="milestone__dot"></span>
+              <span class="milestone__date">Future — editable</span>
+              <h3>Graduating in 2030 &amp; chasing bigger builds</h3>
+              <p>
+                Expected graduation: 2030. Between now and then: deeper programming, real
+                internships, and projects that matter. This chapter is intentionally left open.
+              </p>
+              <ul class="milestone__tags"><li>Expected graduation 2030</li><li>Open chapter</li></ul>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="moments" aria-hidden="true">
+        <div class="moments__track">
+          <img src="assets/photos/photo-1.jpg" alt="" loading="lazy" />
+          <img src="assets/photos/photo-4.jpg" alt="" loading="lazy" />
+          <img src="assets/photos/photo-2.jpg" alt="" loading="lazy" />
+          <img src="assets/photos/photo-6.jpg" alt="" loading="lazy" />
+          <img src="assets/photos/photo-5.jpg" alt="" loading="lazy" />
+          <img src="assets/photos/photo-1.jpg" alt="" loading="lazy" />
+          <img src="assets/photos/photo-4.jpg" alt="" loading="lazy" />
+          <img src="assets/photos/photo-2.jpg" alt="" loading="lazy" />
+          <img src="assets/photos/photo-6.jpg" alt="" loading="lazy" />
+          <img src="assets/photos/photo-5.jpg" alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         EDUCATION
+    ================================================================= -->
+    <section class="panel panel--dark education" id="education" data-theme="dark">
+      <div class="section-pad">
+        <header class="panel__head">
+          <p class="eyebrow eyebrow--dark"><span class="eyebrow__dot"></span> 06 — Education</p>
+          <h2 class="display" data-reveal-lines>
+            <span class="line"><span class="line__i">Numbers that</span></span>
+            <span class="line"><span class="line__i">got me here<em>.</em></span></span>
+          </h2>
+        </header>
+
+        <div class="stats">
+          <article class="stat">
+            <span class="stat__val"><span class="counter" data-to="91" data-decimals="0">0</span><span class="stat__unit">%</span></span>
+            <h3>10th Standard</h3>
+            <p>SSC board — where the habit of showing up started.</p>
+          </article>
+          <article class="stat">
+            <span class="stat__val"><span class="counter" data-to="82" data-decimals="0">0</span><span class="stat__unit">%</span></span>
+            <h3>12th Standard</h3>
+            <p>HSC science — the year the direction became obvious.</p>
+          </article>
+          <article class="stat">
+            <span class="stat__val"><span class="counter" data-to="97.57" data-decimals="2">0</span><span class="stat__unit">pct</span></span>
+            <h3>MHT-CET Percentile</h3>
+            <p>The entrance that led to PCCOE, Pune.</p>
+          </article>
+        </div>
+
+        <div class="college">
+          <div class="college__mark" aria-hidden="true">PC<br /><span>COE</span></div>
+          <div class="college__info">
+            <span class="college__label">Currently studying</span>
+            <h3>Pimpri Chinchwad College of Engineering</h3>
+            <p>Pune, Maharashtra — Information Technology, first year.</p>
+          </div>
+          <div class="college__facts">
+            <div><span class="k">Branch</span><span class="v">Information Technology</span></div>
+            <div><span class="k">Year</span><span class="v">First year</span></div>
+            <div><span class="k">Expected graduation</span><span class="v">2030</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ====== SKILLS ====== -->
-    <section class="section section-alt" id="skills">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">02. Skills</span>
-          <h2 class="section-title">Technical <span class="accent">Skills</span></h2>
-          <p class="section-desc">Honest snapshot of my current toolkit — growing every single week.</p>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-card glass reveal">
-            <div class="skill-head">
-              <span class="skill-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="m8 6-6 6 6 6M16 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <h3>Programming</h3>
-            </div>
-            <div class="skill-item">
-              <div class="skill-row"><span>Python</span><span class="skill-level">Intermediate</span></div>
-              <div class="bar"><span class="bar-fill" style="--w:60%"></span></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-row"><span>JavaScript</span><span class="skill-level">Learning</span></div>
-              <div class="bar"><span class="bar-fill" style="--w:50%"></span></div>
-            </div>
+    <!-- ================================================================
+         PROJECTS
+    ================================================================= -->
+    <section class="panel panel--dark work" id="projects" data-theme="dark">
+      <div class="section-pad">
+        <header class="panel__head work__head">
+          <div>
+            <p class="eyebrow eyebrow--dark"><span class="eyebrow__dot"></span> 07 — Projects</p>
+            <h2 class="display" data-reveal-lines>
+              <span class="line"><span class="line__i">Things I've</span></span>
+              <span class="line"><span class="line__i">actually built<em>.</em></span></span>
+            </h2>
           </div>
+          <p class="work__note">Learning by shipping — every project below exists, runs, and taught me something.</p>
+        </header>
 
-          <div class="skill-card glass reveal">
-            <div class="skill-head">
-              <span class="skill-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M8 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-              <h3>Frontend</h3>
-            </div>
-            <div class="skill-item">
-              <div class="skill-row"><span>HTML</span><span class="skill-level">Comfortable</span></div>
-              <div class="bar"><span class="bar-fill" style="--w:70%"></span></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-row"><span>CSS</span><span class="skill-level">Comfortable</span></div>
-              <div class="bar"><span class="bar-fill" style="--w:65%"></span></div>
-            </div>
-          </div>
-
-          <div class="skill-card glass reveal">
-            <div class="skill-head">
-              <span class="skill-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="8" ry="3" stroke="currentColor" stroke-width="1.8"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" stroke="currentColor" stroke-width="1.8"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke="currentColor" stroke-width="1.8"/></svg></span>
-              <h3>Backend &amp; Database</h3>
-            </div>
-            <div class="skill-item">
-              <div class="skill-row"><span>Supabase</span><span class="skill-level">Learning</span></div>
-              <div class="bar"><span class="bar-fill" style="--w:55%"></span></div>
-            </div>
-            <p class="skill-note">Auth, database tables and APIs — used hands-on in LinkOra.</p>
-          </div>
-
-          <div class="skill-card glass reveal">
-            <div class="skill-head">
-              <span class="skill-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.4l-5 5a1.5 1.5 0 1 0 2.1 2.1l5-5a4.5 4.5 0 0 0 6.4-6.4l-2.8 2.8-2.1-2.1 2.8-2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-              <h3>Development Tools</h3>
-            </div>
-            <div class="tool-chips">
-              <span class="chip">Git</span>
-              <span class="chip">GitHub</span>
-              <span class="chip">Vercel</span>
-              <span class="chip">Arena AI</span>
-            </div>
-            <p class="skill-note">Version control, deployment workflows and AI-assisted building.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== ACADEMIC ACHIEVEMENTS ====== -->
-    <section class="section" id="academics">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">Academics</span>
-          <h2 class="section-title">Academic <span class="accent">Achievements</span></h2>
-          <p class="section-desc">Milestones from my academic journey so far.</p>
-        </div>
-
-        <div class="ach-grid">
-          <article class="ach-card glass reveal" aria-label="10th Standard result">
-            <span class="ach-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7.5h7M9 11h4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </span>
-            <h3 class="ach-title">10th Standard</h3>
-            <p class="ach-sub">CBSE Board</p>
-            <div class="ach-score">
-              <span class="ach-num" data-count="91" data-decimals="0">91</span><span class="ach-unit">%</span>
-            </div>
-            <p class="ach-note">Secondary School Examination</p>
-          </article>
-
-          <article class="ach-card glass reveal" aria-label="12th Standard result">
-            <span class="ach-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="m2 9 10-5 10 5-10 5L2 9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 11.5V16c0 1.1 2.7 2.5 6 2.5s6-1.4 6-2.5v-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M22 9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </span>
-            <h3 class="ach-title">12th Standard</h3>
-            <p class="ach-sub">Higher Secondary</p>
-            <div class="ach-score">
-              <span class="ach-num" data-count="82" data-decimals="0">82</span><span class="ach-unit">%</span>
-            </div>
-            <p class="ach-note">Higher Secondary Examination</p>
-          </article>
-
-          <article class="ach-card ach-featured reveal" aria-label="MHT-CET 2026 result">
-            <span class="ach-badge">★ Highlight</span>
-            <span class="ach-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 6H4.5A1.5 1.5 0 0 0 3 7.5C3 9.4 4.6 11 6.5 11H7M17 6h2.5A1.5 1.5 0 0 1 21 7.5C21 9.4 19.4 11 17.5 11H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </span>
-            <h3 class="ach-title">MHT-CET 2026</h3>
-            <p class="ach-sub">PCM Stream &middot; 2026</p>
-            <div class="ach-score">
-              <span class="ach-num" data-count="97.57" data-decimals="2">97.57</span><span class="ach-unit">percentile</span>
-            </div>
-            <ul class="ach-subjects" aria-label="Subject-wise percentiles">
-              <li class="ach-subject">
-                <span class="ach-subject-label">Physics</span>
-                <span class="ach-subject-score">86.344</span>
-              </li>
-              <li class="ach-subject">
-                <span class="ach-subject-label">Chemistry</span>
-                <span class="ach-subject-score">95.239</span>
-              </li>
-              <li class="ach-subject">
-                <span class="ach-subject-label">Maths</span>
-                <span class="ach-subject-score">99.293</span>
-              </li>
-            </ul>
-            <p class="ach-note">Maharashtra Common Entrance Test</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== PROJECTS ====== -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">03. Projects</span>
-          <h2 class="section-title">My <span class="accent">Projects</span></h2>
-          <p class="section-desc">Real applications I've designed and built — learning by shipping.</p>
-        </div>
-
-        <!-- FEATURED: LINKORA -->
-        <article class="project-featured glass reveal" aria-labelledby="linkora-title">
-          <div class="pf-media">
-            <span class="badge badge-live"><span class="pulse-dot" aria-hidden="true"></span>LIVE</span>
-            <a href="https://linkoranew1.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkOra live website">
-              <img src="assets/projects/linkora.png" alt="LinkOra — student project collaboration platform interface" loading="lazy" />
-            </a>
-          </div>
-          <div class="pf-body">
-            <span class="pf-label">★ Featured Project</span>
-            <h3 id="linkora-title" class="pf-title">LinkOra</h3>
-            <p class="pf-sub">Student Project Collaboration Platform</p>
-            <p class="pf-desc">LinkOra helps college students discover teammates, create project groups, find available vacancies and collaborate with students based on their skills.</p>
-            <ul class="pf-features">
-              <li>Student authentication &amp; user profiles</li>
-              <li>Skills management &amp; team creation</li>
-              <li>Vacancy management with join requests</li>
-              <li>Accept / reject requests &amp; team profiles</li>
-              <li>Full database persistence</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Supabase</span><span class="tag">Vercel</span><span class="tag">GitHub</span>
-            </div>
-            <div class="pf-actions">
-              <a class="btn btn-primary btn-glow" href="https://linkoranew1.vercel.app/" target="_blank" rel="noopener noreferrer">
-                <span class="pulse-dot light" aria-hidden="true"></span> LIVE PROJECT
+        <!-- FEATURED -->
+        <article class="feature">
+          <div class="feature__media">
+            <div class="browserframe">
+              <div class="browserframe__bar">
+                <span class="browserframe__dots"><i></i><i></i><i></i></span>
+                <span class="browserframe__url">linkoranew1.vercel.app</span>
+                <span class="browserframe__live"><i></i>LIVE</span>
+              </div>
+              <a href="https://linkoranew1.vercel.app/" target="_blank" rel="noopener noreferrer" class="browserframe__screen" aria-label="Open LinkOra live site">
+                <img src="assets/projects/linkora.png" alt="LinkOra dashboard — student team matching platform" loading="lazy" width="1400" height="788" />
               </a>
-              <a class="btn btn-outline" href="https://github.com/sujal74-cell/Linkora" target="_blank" rel="noopener noreferrer">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
-                Source Code
+            </div>
+            <span class="feature__badge">★ Featured</span>
+          </div>
+
+          <div class="feature__body">
+            <div class="feature__titles">
+              <h3>LinkOra</h3>
+              <span class="feature__year">2026</span>
+            </div>
+            <p class="feature__sub">Student project team-matching platform</p>
+            <p class="feature__desc">
+              LinkOra helps students discover project teams, explore open positions, understand the
+              skills each team needs, and send a request to join. Built end-to-end — from the interface
+              to the database behind it.
+            </p>
+
+            <ul class="feature__points">
+              <li>Discover teams &amp; open roles</li>
+              <li>Skill-based matching</li>
+              <li>Join requests with accept / reject</li>
+              <li>Profiles, teams &amp; persistence</li>
+            </ul>
+
+            <ul class="chips chips--tight">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li><li>Vercel</li>
+            </ul>
+
+            <div class="feature__actions">
+              <a href="https://linkoranew1.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn--gold magnetic">
+                <span>Live Demo</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </a>
+              <a href="https://github.com/sujal74-cell/Linkora" target="_blank" rel="noopener noreferrer" class="btn btn--line magnetic">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+                <span>GitHub</span>
               </a>
             </div>
           </div>
         </article>
 
         <!-- OTHER PROJECTS -->
-        <div class="projects-grid">
-          <article class="project-card glass reveal">
-            <div class="pc-media">
-              <img src="assets/projects/geetabill.png" alt="Geeta Bill billing management system interface" loading="lazy" />
-              <span class="badge badge-dev">In Development</span>
+        <div class="work__grid">
+          <article class="pcard">
+            <div class="pcard__media">
+              <img src="assets/projects/geetabill.png" alt="Geeta Bill billing system interface" loading="lazy" />
+              <span class="pcard__badge">In development</span>
             </div>
-            <div class="pc-body">
+            <div class="pcard__body">
+              <span class="pcard__num">02</span>
               <h3>Geeta Bill</h3>
-              <p class="pc-sub">Business Billing Management System</p>
-              <p class="pc-desc">A billing application designed to simplify business invoice generation and management.</p>
-              <ul class="pc-features">
+              <p class="pcard__sub">Business billing management system</p>
+              <p>A billing application built to simplify invoice generation and day-to-day business records.</p>
+              <ul class="pcard__points">
                 <li>Non-GST invoice generation</li>
                 <li>Multiple user accounts</li>
-                <li>Business billing management</li>
                 <li>Database integration</li>
-                <li>Future inventory integration</li>
               </ul>
-              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Database</span></div>
+              <ul class="chips chips--sm"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Database</li>
+            </ul>
             </div>
           </article>
 
-          <article class="project-card glass reveal">
-            <div class="pc-media">
-              <img src="assets/projects/inventory.png" alt="Copper wire inventory management system interface" loading="lazy" />
-              <span class="badge badge-dev">In Development</span>
+          <article class="pcard">
+            <div class="pcard__media">
+              <img src="assets/projects/inventory.png" alt="Copper wire inventory management interface" loading="lazy" />
+              <span class="pcard__badge">In development</span>
             </div>
-            <div class="pc-body">
-              <h3>Inventory Management System</h3>
-              <p class="pc-sub">Copper Wire Stock Management System</p>
-              <p class="pc-desc">A stock management application designed for managing copper wire inventory.</p>
-              <ul class="pc-features">
-                <li>Company-wise &amp; gauge-wise stock tracking</li>
-                <li>Home and shop inventory</li>
-                <li>Box-based stock management</li>
-                <li>Stock transfers &amp; transfer history</li>
-                <li>Stock alteration management</li>
+            <div class="pcard__body">
+              <span class="pcard__num">03</span>
+              <h3>Inventory Management</h3>
+              <p class="pcard__sub">Copper wire stock system</p>
+              <p>A stock management app for tracking copper wire inventory across locations.</p>
+              <ul class="pcard__points">
+                <li>Company &amp; gauge-wise tracking</li>
+                <li>Home / shop inventory</li>
+                <li>Transfers &amp; alteration history</li>
               </ul>
-              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Database</span></div>
+              <ul class="chips chips--sm"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Database</li>
+            </ul>
             </div>
           </article>
 
-          <article class="project-card glass reveal">
-            <div class="pc-media">
-              <img src="assets/projects/ecoswitch.png" alt="EcoSwitch smart classroom electricity management concept" loading="lazy" />
-              <span class="badge badge-academic">Academic Project</span>
+          <article class="pcard">
+            <div class="pcard__media">
+              <img src="assets/projects/ecoswitch.png" alt="EcoSwitch smart classroom energy concept" loading="lazy" />
+              <span class="pcard__badge pcard__badge--alt">Academic</span>
             </div>
-            <div class="pc-body">
+            <div class="pcard__body">
+              <span class="pcard__num">04</span>
               <h3>EcoSwitch</h3>
-              <p class="pc-sub">Smart Classroom Electricity Management</p>
-              <p class="pc-desc">An academic project focused on reducing unnecessary electricity consumption in classrooms through intelligent occupancy-based electricity management.</p>
-              <ul class="pc-features">
-                <li>Classroom occupancy detection concept</li>
-                <li>Smart electricity management</li>
-                <li>Reduced unnecessary power consumption</li>
-                <li>Improved energy efficiency</li>
+              <p class="pcard__sub">Smart classroom energy management</p>
+              <p>An academic concept focused on cutting unnecessary electricity use in classrooms.</p>
+              <ul class="pcard__points">
+                <li>Occupancy detection concept</li>
+                <li>Intelligent power management</li>
+                <li>Energy efficiency focus</li>
               </ul>
-              <div class="tags"><span class="tag">IoT Concept</span><span class="tag">Energy</span><span class="tag">Smart Systems</span></div>
+              <ul class="chips chips--sm"><li>IoT Concept</li><li>Energy</li><li>Smart Systems</li>
+            </ul>
             </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- ====== JOURNEY ====== -->
-    <section class="section section-alt" id="journey">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">04. Journey</span>
-          <h2 class="section-title">My <span class="accent">Journey</span></h2>
-        </div>
-        <div class="timeline">
-
-          <div class="timeline-item reveal">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-card glass">
-              <div class="timeline-head">
-                <span class="timeline-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m12 2 2.4 6.2L21 9l-5 4.3 1.6 6.7-5.6-3.7L6.4 20 8 13.3 3 9l6.6-.8L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-                <div>
-                  <span class="timeline-year">2008</span>
-                  <h3 class="timeline-label">The Beginning</h3>
-                </div>
-              </div>
-              <ul>
-                <li>Born on 7 May 2008 in Maharashtra, India</li>
-                <li>The beginning of my journey of learning, exploring and discovering new interests</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-card glass">
-              <div class="timeline-head">
-                <span class="timeline-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5v-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.6"/><path d="M9 7h7M9 11h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                <div>
-                  <span class="timeline-year">2014</span>
-                  <h3 class="timeline-label">Starting School</h3>
-                </div>
-              </div>
-              <ul>
-                <li>Started my formal school education</li>
-                <li>Began developing foundational knowledge and learning new skills</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-card glass">
-              <div class="timeline-head">
-                <span class="timeline-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.6 10.8c-.6.5-.6 1.2-.6 2.2h-6c0-1-.1-1.7-.7-2.2A6 6 0 0 1 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-                <div>
-                  <span class="timeline-year">2019</span>
-                  <h3 class="timeline-label">Growing and Learning</h3>
-                </div>
-              </div>
-              <ul>
-                <li>Continued my academic journey</li>
-                <li>Started exploring different interests and developing problem-solving abilities</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-card glass">
-              <div class="timeline-head">
-                <span class="timeline-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19V8l8-4 8 4v11" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 19h16M9 19v-5a3 3 0 0 1 6 0v5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-                <div>
-                  <span class="timeline-year">2023</span>
-                  <h3 class="timeline-label">Secondary Education</h3>
-                </div>
-              </div>
-              <ul>
-                <li>Entered an important phase of academic development</li>
-                <li>Focused on studies, personal growth and future goals</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-card glass">
-              <div class="timeline-head">
-                <span class="timeline-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="12" width="7" height="9" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="7" width="7" height="14" rx="1" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 12V8.5a1 1 0 0 1 1-1h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                <div>
-                  <span class="timeline-year">2024</span>
-                  <h3 class="timeline-label">Building Foundations</h3>
-                </div>
-              </div>
-              <ul>
-                <li>Continued developing my academic knowledge</li>
-                <li>Started exploring technology and future career opportunities</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-card glass">
-              <div class="timeline-head">
-                <span class="timeline-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
-                <div>
-                  <span class="timeline-year">2025</span>
-                  <h3 class="timeline-label">Engineering Aspirations</h3>
-                </div>
-              </div>
-              <ul>
-                <li>Prepared for engineering entrance examinations</li>
-                <li>Explored different engineering colleges and career opportunities</li>
-                <li>Developed an interest in Information Technology and software development</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-dot highlight" aria-hidden="true"></div>
-            <div class="timeline-card glass timeline-highlight">
-              <span class="timeline-badge">🚀 Professional tech journey begins</span>
-              <div class="timeline-head">
-                <span class="timeline-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 15c-2 0-3-1-3-3 0-4 3-8 7-9.5.6-.2 1.2.4 1 1C15.5 7.5 16 12 12 15Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12c-2.2.4-3.5 2-4 5 3-.5 4.6-1.8 5-4M13.5 9.5a1.2 1.2 0 1 0 0-.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 15c-1.5 1-2 2.5-2 4.5 2 0 3.5-.5 4.5-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                <div>
-                  <span class="timeline-year">2026</span>
-                  <h3 class="timeline-label">A New Chapter</h3>
-                </div>
-              </div>
-              <ul>
-                <li>Started B.Tech in Information Technology at PCCOE, Pune</li>
-                <li>Began developing LinkOra</li>
-                <li>Explored full-stack development</li>
-                <li>Started working on business management applications</li>
-                <li>Worked on EcoSwitch academic project</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item timeline-future reveal">
-            <div class="timeline-dot future" aria-hidden="true"></div>
-            <div class="timeline-card glass dashed">
-              <span class="timeline-year muted">2027 →</span>
-              <p class="future-text">The journey continues — future milestones coming soon…</p>
-            </div>
-          </div>
+        <div class="work__more">
+          <span>More experiments live on GitHub.</span>
+          <a href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer" class="link-arrow magnetic">Visit my GitHub <span>→</span></a>
         </div>
       </div>
     </section>
 
-    <!-- ====== CURRENTLY EXPLORING ====== -->
-    <section class="section" id="exploring">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">05. Exploring</span>
-          <h2 class="section-title">Currently <span class="accent">Exploring</span></h2>
+    <!-- ================================================================
+         CONTACT
+    ================================================================= -->
+    <section class="contact" id="contact" data-theme="dark">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="section-pad">
+        <p class="eyebrow eyebrow--dark contact__eyebrow"><span class="eyebrow__dot"></span> 08 — Contact</p>
+
+        <h2 class="contact__title" data-reveal-lines>
+          <span class="line"><span class="line__i">Got an idea?</span></span>
+          <span class="line"><span class="line__i">Let's build</span></span>
+          <span class="line"><span class="line__i contact__title-2">something <em>together.</em></span></span>
+        </h2>
+
+        <div class="contact__grid">
+          <div class="contact__left">
+            <p class="contact__copy">
+              Open to collaborations, student projects, and honest conversations about code and design.
+              The fastest way to reach me is email.
+            </p>
+            <div class="contact__actions">
+              <a href="mailto:sujalshah220422@gmail.com" class="btn btn--gold btn--lg magnetic">
+                <span>Let's Connect</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+              <a href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer" class="btn btn--line btn--lg magnetic">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact__right">
+            <a class="contact__line" href="mailto:sujalshah220422@gmail.com">
+              <span class="contact__line-k">Email</span>
+              <span class="contact__line-v">sujalshah220422@gmail.com</span>
+              <span class="contact__line-a">↗</span>
+            </a>
+            <a class="contact__line" href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer">
+              <span class="contact__line-k">GitHub</span>
+              <span class="contact__line-v">github.com/sujal74-cell</span>
+              <span class="contact__line-a">↗</span>
+            </a>
+            <div class="contact__line contact__line--static">
+              <span class="contact__line-k">Based in</span>
+              <span class="contact__line-v">Pune, Maharashtra, India</span>
+            </div>
+            <div class="contact__line contact__line--static">
+              <span class="contact__line-k">Studying</span>
+              <span class="contact__line-v">PCCOE — Information Technology</span>
+            </div>
+          </div>
         </div>
-        <div class="explore-grid">
-          <div class="explore-card glass reveal"><span class="explore-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1 3 3.9 4 4 0 0 1-1 2.7 4 4 0 0 1-2 6.4V21a2 2 0 0 1-4 0V6a4 4 0 0 1 0-4Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 2a4 4 0 0 0-4 4v1a4 4 0 0 0-3 3.9 4 4 0 0 0 1 2.7 4 4 0 0 0 2 6.4V21a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.5"/></svg></span><h3>Artificial Intelligence</h3><p>Understanding how intelligent systems learn and make decisions.</p></div>
-          <div class="explore-card glass reveal"><span class="explore-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="m8 6-6 6 6 6M16 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Full-Stack Development</h3><p>Connecting beautiful frontends with powerful backends.</p></div>
-          <div class="explore-card glass reveal"><span class="explore-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M6.5 19a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 17.8 8.6 4.2 4.2 0 0 1 17.5 19h-11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><h3>Cloud Computing</h3><p>Deploying and scaling applications on modern cloud platforms.</p></div>
-          <div class="explore-card glass reveal"><span class="explore-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="8" ry="3" stroke="currentColor" stroke-width="1.6"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke="currentColor" stroke-width="1.6"/></svg></span><h3>Database Management</h3><p>Designing schemas and managing data that applications rely on.</p></div>
-          <div class="explore-card glass reveal"><span class="explore-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="m9 8-3 4 3 4M15 8l3 4-3 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Software Engineering</h3><p>Writing clean, maintainable and well-structured code.</p></div>
-          <div class="explore-card glass reveal"><span class="explore-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 19s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 7 3.5C19 14.6 12 19 12 19Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="1.5" fill="currentColor"/></svg></span><h3>UI / UX Design</h3><p>Crafting interfaces that feel intuitive and delightful.</p></div>
+
+        <div class="contact__marquee" aria-hidden="true">
+          <div class="contact__marquee-track">
+            <span>LET'S BUILD SOMETHING</span><i>✦</i><span>LET'S BUILD SOMETHING</span><i>✦</i>
+            <span>LET'S BUILD SOMETHING</span><i>✦</i><span>LET'S BUILD SOMETHING</span><i>✦</i>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- ====== BEYOND CODE ====== -->
-    <section class="section" id="beyond">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">Beyond Code</span>
-          <h2 class="section-title">When I'm Not <span class="accent">Coding</span></h2>
-          <p class="section-desc">Creativity doesn't stop at the keyboard — from the camera lens to the badminton court.</p>
-        </div>
-        <div class="beyond-grid">
-          <div class="beyond-card glass reveal">
-            <span class="beyond-icon" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 7h3l1.5-2.5a1 1 0 0 1 .86-.5h5.28a1 1 0 0 1 .86.5L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.6"/><circle cx="17.8" cy="9.8" r="0.9" fill="currentColor"/></svg>
-            </span>
-            <h3>Photography</h3>
-            <p>I love capturing moments — landscapes, candids, streets and everything in between. Framing a perfect shot feels a lot like writing clean code: composition is everything.</p>
-            <div class="tags"><span class="tag">Moments</span><span class="tag">Landscapes</span><span class="tag">Candids</span></div>
-          </div>
-          <div class="beyond-card glass reveal">
-            <span class="beyond-icon" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m15 10.5 5.4-3.1a.8.8 0 0 1 1.2.7v7.8a.8.8 0 0 1-1.2.7L15 13.5v-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6.5" cy="10" r="1.2" fill="currentColor"/></svg>
-            </span>
-            <h3>Videography</h3>
-            <p>From shooting to the final cut, I enjoy making videos that tell a story — capturing motion, emotion and the little details most people walk past.</p>
-            <div class="tags"><span class="tag">Storytelling</span><span class="tag">Shooting</span><span class="tag">Editing</span></div>
-          </div>
-          <div class="beyond-card glass reveal">
-            <span class="beyond-icon" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M5.6 5.6c3.5 3.5 9.3 3.5 12.8 0M5.6 18.4c3.5-3.5 9.3-3.5 12.8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <h3>On the Field</h3>
-            <p>Cricket with friends is my happy place, and a badminton rally is how I reset after a long day of classes and code. Sport keeps me sharp, patient and genuinely good at playing in a team.</p>
-            <div class="tags"><span class="tag">Cricket</span><span class="tag">Badminton</span><span class="tag">Team Spirit</span></div>
-          </div>
-        </div>
-
-        <!-- Photo gallery -->
-        <div class="gallery-head reveal">
-          <h3 class="gallery-title">Shots From My <span class="accent">Lens</span></h3>
-          <p class="gallery-sub">A few frames I've captured along the way — tap any photo to view it.</p>
-        </div>
-        <div class="gallery" id="gallery">
-          <button class="gallery-item reveal" data-caption="Misty tea gardens rolling over the hills">
-            <img src="assets/photos/photo-1.jpg" alt="Tea plantation hills covered in mist" loading="lazy" />
-          </button>
-          <button class="gallery-item reveal" data-caption="A monsoon river rushing through the jungle">
-            <img src="assets/photos/photo-2.jpg" alt="River flowing through dense green jungle under a cloudy sky" loading="lazy" />
-          </button>
-          <button class="gallery-item reveal" data-caption="City nightfall — one building still awake">
-            <img src="assets/photos/photo-3.jpg" alt="City skyline at dusk with glowing building windows and dramatic clouds" loading="lazy" />
-          </button>
-          <button class="gallery-item reveal" data-caption="A waterfall hidden deep in the forest">
-            <img src="assets/photos/photo-4.jpg" alt="Waterfall cascading through a lush green forest" loading="lazy" />
-          </button>
-          <button class="gallery-item reveal" data-caption="Heritage against a perfect blue sky">
-            <img src="assets/photos/photo-5.jpg" alt="Historic church architecture under a bright blue sky" loading="lazy" />
-          </button>
-          <button class="gallery-item reveal" data-caption="Monsoon rain over a river, framed by palms">
-            <img src="assets/photos/photo-6.jpg" alt="Rain-misted river and hills seen through palm fronds" loading="lazy" />
-          </button>
-          <button class="gallery-item reveal" data-caption="Blue hour in the hills — the first lights come on">
-            <img src="assets/photos/photo-7.jpg" alt="Hillside at dusk under deep blue clouds with scattered warm lights" loading="lazy" />
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-      <button class="lb-close" id="lbClose" aria-label="Close photo viewer">✕</button>
-      <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
-      <figure class="lb-figure">
-        <img id="lbImg" src="" alt="" />
-        <figcaption id="lbCaption"></figcaption>
-      </figure>
-      <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
-    </div>
-
-    <!-- ====== GITHUB ====== -->
-    <section class="section section-alt" id="github">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">06. GitHub</span>
-          <h2 class="section-title">On <span class="accent">GitHub</span></h2>
-          <p class="section-desc">Live data pulled directly from my GitHub profile.</p>
-        </div>
-
-        <div class="gh-profile glass reveal" id="ghProfile">
-          <div class="gh-left">
-            <img id="ghAvatar" src="" alt="" class="gh-avatar" hidden />
+      <footer class="footer">
+        <div class="section-pad footer__inner">
+          <div class="footer__brand">
+            <span class="nav__logo-mark">S</span>
             <div>
-              <h3 id="ghName">sujal74-cell</h3>
-              <p class="gh-handle">@sujal74-cell</p>
-              <div class="gh-stats" id="ghStats"></div>
+              <strong>Sujal Shah</strong>
+              <span>Information Technology · PCCOE Pune</span>
             </div>
           </div>
-          <a class="btn btn-primary" href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
-            Visit GitHub Profile
-          </a>
+          <p class="footer__note">Designed &amp; built by Sujal Shah — 2026</p>
+          <a href="#home" class="footer__top magnetic">Back to top <span>↑</span></a>
         </div>
-
-        <div class="gh-repos" id="ghRepos" aria-live="polite">
-          <p class="gh-loading">Loading repositories…</p>
-        </div>
-
-        <div class="gh-extra reveal">
-          <img src="https://ghchart.rshah.org/B68C55/sujal74-cell" alt="Sujal Shah's GitHub contribution activity chart" class="gh-chart" loading="lazy" onerror="this.closest('.gh-extra').hidden=true" />
-        </div>
-      </div>
+      </footer>
     </section>
 
-    <!-- ====== CERTIFICATIONS & ACHIEVEMENTS ====== -->
-    <section class="section" id="achievements">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">07. Milestones</span>
-          <h2 class="section-title">Certifications <span class="accent">&amp; Achievements</span></h2>
-        </div>
-        <div class="cert-grid">
-          <div class="cert-card glass reveal">
-            <span class="cert-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 13.5-2 7 5.5-3 5.5 3-2-7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-            <h3>Technical Certifications</h3>
-            <p class="cert-empty">Certifications will be added here as I earn them.</p>
-          </div>
-          <div class="cert-card glass reveal">
-            <span class="cert-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 6H4v1a4 4 0 0 0 3 3.9M17 6h3v1a4 4 0 0 1-3 3.9" stroke="currentColor" stroke-width="1.6"/></svg></span>
-            <h3>Academic Achievements</h3>
-            <p class="cert-empty">Academic milestones will appear here soon.</p>
-          </div>
-          <div class="cert-card glass reveal">
-            <span class="cert-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a4.5 4.5 0 0 0-6.4 6.4l-5 5a1.5 1.5 0 1 0 2.1 2.1l5-5a4.5 4.5 0 0 0 6.4-6.4l-2.8 2.8-2.1-2.1 2.8-2.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-            <h3>Workshops</h3>
-            <p class="cert-empty">Workshops I attend will be listed here.</p>
-          </div>
-          <div class="cert-card glass reveal">
-            <span class="cert-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-            <h3>Technical Events</h3>
-            <p class="cert-empty">Hackathons and tech events will show up here.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== CONTACT ====== -->
-    <section class="section section-alt" id="contact">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">08. Contact</span>
-          <h2 class="section-title">Get In <span class="accent">Touch</span></h2>
-          <p class="section-desc">Have a project idea, an opportunity, or just want to say hi? My inbox is always open.</p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-info reveal">
-            <a class="contact-item glass" href="mailto:sujalshah220422@gmail.com" id="contactEmail">
-              <span class="ci-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m3 7 9 6 9-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-              <div><h3>Email</h3><p>sujalshah220422@gmail.com</p></div>
-            </a>
-            <a class="contact-item glass" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" id="contactLinkedin">
-              <span class="ci-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.2 8.3h4.6V24H.2V8.3Zm7.7 0h4.4v2.1h.1c.6-1.2 2.1-2.4 4.4-2.4 4.7 0 5.6 3.1 5.6 7.1V24h-4.6v-7.9c0-1.9 0-4.3-2.6-4.3s-3 2-3 4.1V24H7.9V8.3Z"/></svg></span>
-              <div><h3>LinkedIn</h3><p>Add your LinkedIn profile</p></div>
-            </a>
-            <a class="contact-item glass" href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer">
-              <span class="ci-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></span>
-              <div><h3>GitHub</h3><p>github.com/sujal74-cell</p></div>
-            </a>
-            <div class="contact-item glass">
-              <span class="ci-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
-              <div><h3>Location</h3><p>Phaltan (415523), Maharashtra, India</p></div>
-            </div>
-          </div>
-
-          <form class="contact-form glass reveal" id="contactForm" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="fName">Name</label>
-                <input type="text" id="fName" name="name" placeholder="Your name" required autocomplete="name" />
-                <span class="error-msg" id="errName"></span>
-              </div>
-              <div class="form-group">
-                <label for="fEmail">Email</label>
-                <input type="email" id="fEmail" name="email" placeholder="you@example.com" required autocomplete="email" />
-                <span class="error-msg" id="errEmail"></span>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="fSubject">Subject</label>
-              <input type="text" id="fSubject" name="subject" placeholder="What's this about?" required />
-              <span class="error-msg" id="errSubject"></span>
-            </div>
-            <div class="form-group">
-              <label for="fMessage">Message</label>
-              <textarea id="fMessage" name="message" rows="5" placeholder="Tell me about your idea…" required></textarea>
-              <span class="error-msg" id="errMessage"></span>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
-              Send Message
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m22 2-11 11M22 2l-7 20-4-9-9-4 20-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-            </button>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- ====== FOOTER ====== -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/logo-light.png" alt="Sujal" class="footer-logo" width="577" height="160" loading="lazy" />
-        <p class="footer-tagline">“Building Ideas Into Reality.”</p>
-      </div>
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#journey">Journey</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="footer-social">
-        <a href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.2.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.2 8.3h4.6V24H.2V8.3Zm7.7 0h4.4v2.1h.1c.6-1.2 2.1-2.4 4.4-2.4 4.7 0 5.6 3.1 5.6 7.1V24h-4.6v-7.9c0-1.9 0-4.3-2.6-4.3s-3 2-3 4.1V24H7.9V8.3Z"/></svg>
-        </a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>Copyright © 2026 Sujal Shah. All Rights Reserved.</p>
-    </div>
-  </footer>
-
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
-
-  <script src="js/main.js" defer></script>
+  <script src="vendor/gsap/gsap.min.js"></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="vendor/gsap/ScrollToPlugin.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/doors.js"></script>
 </body>
 </html>

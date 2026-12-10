@@ -1,0 +1,506 @@
+/* ============================================================
+   doors.css — the signature element
+   Four physically-modelled CSS 3D doors + the theatre around them.
+   ============================================================ */
+
+/* ---------- SECTION SHELL ---------- */
+.doors{
+  position:relative;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #1a1a1d 0%, #0c0c0d 52%, #08080a 100%);
+  color:var(--off);
+  padding-block:clamp(4.5rem,10vh,8rem) clamp(5rem,11vh,9rem);
+  overflow:hidden;
+  isolation:isolate;
+}
+.doors::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(ellipse at 50% 120%, rgba(200,161,101,.10), transparent 62%),
+    radial-gradient(ellipse at 50% -20%, rgba(255,255,255,.045), transparent 60%);
+}
+.doors__halo{
+  position:absolute;left:50%;top:clamp(6rem,14vh,11rem);transform:translateX(-50%);
+  width:min(1080px,120vw);height:min(1080px,120vw);border-radius:50%;
+  background:radial-gradient(circle,rgba(200,161,101,.13),rgba(200,161,101,.03) 42%,transparent 66%);
+  filter:blur(30px);pointer-events:none;z-index:0;
+  opacity:.9;
+}
+.doors .section-pad{position:relative;z-index:2}
+
+.doors__head{max-width:66rem;margin-bottom:clamp(2.5rem,6vw,4.5rem);position:relative}
+.doors__title{margin-bottom:1.5rem}
+.doors__title em{position:relative;display:inline-block;padding-right:.06em}
+.doors__title em::after{
+  content:"";position:absolute;left:2%;right:-2%;bottom:.06em;height:.055em;
+  background:linear-gradient(90deg,rgba(200,161,101,.85),rgba(200,161,101,.15));
+  border-radius:99px;transform:scaleX(0);transform-origin:left;
+  transition:transform 1.1s var(--ease) .35s;
+}
+.doors__head.is-in .doors__title em::after{transform:scaleX(1)}
+.doors__sub{
+  color:var(--muted-lt);max-width:46ch;font-size:clamp(.9rem,.35vw + .84rem,1.02rem);
+  line-height:1.7;
+}
+.doors__hint{
+  display:block;margin-top:.7rem;font-family:var(--f-mono);font-size:.62rem;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.85;
+}
+
+/* ---------- ROW ---------- */
+.doors__row{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(.9rem,2.4vw,2.4rem);
+  perspective:2400px;
+  perspective-origin:50% 42%;
+  padding-block:.5rem;
+}
+
+/* ---------- DOOR ---------- */
+.door{
+  position:relative;
+  --mx:0; --my:0;          /* cursor offset, set by JS (-1 .. 1) */
+  min-width:0;
+  /* the leaf swings from closed to 108° — driven purely by this var */
+  --open:0deg;
+  --jamb:clamp(5px,.85vw,10px);   /* frame thickness */
+}
+.door.is-open{--open:-108deg}
+.door__scene{
+  perspective:1300px;
+  perspective-origin:50% 46%;
+  position:relative;
+}
+.door__wrap{
+  position:relative;
+  aspect-ratio:0.575;
+  transform-style:preserve-3d;
+  transform:
+    rotateX(calc(var(--my) * -3deg))
+    rotateY(calc(var(--mx) * 5deg))
+    translateY(calc(var(--my) * -4px));
+  transition:transform .9s var(--ease);
+  will-change:transform;
+}
+
+/* ---- THE FRAME / JAMB (what you see when the door opens) ---- */
+.door__jamb{
+  position:absolute;inset:0;
+  border-radius:4px 5px 3px 3px;
+  background:linear-gradient(180deg,#26241f,#171512 55%,#0e0d0b);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.055),
+    0 30px 60px -34px rgba(0,0,0,.95);
+  transform:translateZ(-6px);
+  overflow:hidden;
+}
+/* architrave: the raised moulding around the opening */
+.door__jamb::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  border:var(--jamb) solid #24211c;
+  box-shadow:
+    inset 0 0 0 1px rgba(200,161,101,.14),
+    inset 0 2px 6px rgba(0,0,0,.7),
+    0 1px 0 rgba(255,255,255,.05);
+  pointer-events:none;z-index:5;
+}
+/* the dark interior room */
+.door__room{
+  position:absolute;inset:var(--jamb);
+  background:
+    radial-gradient(70% 62% at 50% 34%, rgba(255,255,255,.20) 0%, rgba(255,255,255,.045) 30%, transparent 68%),
+    linear-gradient(180deg,#0a0a0b,#050506 70%);
+  overflow:hidden;
+}
+.door__room::before{
+  /* far wall, gives depth once open */
+  content:"";position:absolute;left:16%;right:16%;top:12%;bottom:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),transparent 62%);
+  border-radius:2px;
+}
+.door__room-glow{
+  position:absolute;left:50%;top:26%;width:130%;aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(255,235,200,.55) 0%, rgba(200,161,101,.22) 22%, transparent 62%);
+  filter:blur(14px);
+  opacity:0;
+  transition:opacity 1.1s var(--ease),transform 1.4s var(--ease);
+}
+.door.is-open .door__room-glow{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+.door__room-label{
+  position:absolute;left:50%;bottom:14%;transform:translateX(-50%) translateY(8px);
+  font-family:var(--f-mono);font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(255,240,215,.82);opacity:0;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:.35rem;
+  transition:opacity .6s .35s var(--ease),transform .7s .35s var(--ease);
+}
+.door__room-label span{display:inline-block}
+.door.is-open .door__room-label{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---- THE LEAF ---- */
+.door__leaf{
+  position:absolute;inset:var(--jamb);
+  transform-style:preserve-3d;
+  transform-origin:left center;
+  transform:rotateY(var(--open)) translateZ(1px);
+  transition:transform 1.5s cubic-bezier(.62,.02,.28,1);
+  will-change:transform;
+  z-index:3;
+}
+.door.is-open .door__leaf{transition:transform 1.9s cubic-bezier(.5,.02,.2,1)}
+.doors__row.is-processing .door:not(.is-open){filter:blur(1.2px);opacity:.55;transition:filter .8s,opacity .8s}
+
+.door__face{
+  position:absolute;inset:0;
+  border-radius:3px 3px 2px 2px;
+  overflow:hidden;
+  backface-visibility:hidden;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.42) 0%, transparent 9%, transparent 88%, rgba(0,0,0,.30) 100%),
+    linear-gradient(180deg, var(--door-hi) 0%, var(--door) 38%, var(--door-deep) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.13),
+    inset 2px 0 0 rgba(255,255,255,.16),
+    inset -3px 0 8px rgba(0,0,0,.42),
+    0 18px 40px -22px rgba(0,0,0,.85);
+  transition:box-shadow .6s var(--ease),filter .6s;
+  transform-style:preserve-3d;
+}
+/* wood grain + very subtle vertical stave lines */
+.door__grain{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,.035) 0 1px,
+      transparent 1px 7px,
+      rgba(0,0,0,.05) 7px 8px,
+      transparent 8px 17px),
+    repeating-linear-gradient(180deg, rgba(0,0,0,.028) 0 2px, transparent 2px 9px);
+  mix-blend-mode:overlay;
+  opacity:.85;
+}
+/* specular sheen that follows the cursor */
+.door__sheen{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(
+    46% 38% at calc(50% + var(--mx) * 42%) calc(38% + var(--my) * 34%),
+    rgba(255,255,255,.30) 0%,
+    rgba(255,255,255,.09) 26%,
+    transparent 64%);
+  opacity:.5;
+  transition:opacity .5s var(--ease);
+  mix-blend-mode:soft-light;
+}
+.door:hover .door__sheen{opacity:1}
+.door:hover .door__face{
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.22),
+    inset 2px 0 0 rgba(255,255,255,.22),
+    inset -3px 0 8px rgba(0,0,0,.42),
+    0 26px 52px -24px rgba(0,0,0,.9);
+}
+
+/* recessed panels — the "carpentry" */
+.door__panel{
+  position:absolute;
+  border-radius:2px;
+  background:linear-gradient(160deg, rgba(255,255,255,.075), rgba(0,0,0,.14));
+  box-shadow:
+    inset 0 2px 3px rgba(0,0,0,.42),
+    inset 0 -1px 0 rgba(255,255,255,.14),
+    0 1px 0 rgba(255,255,255,.07),
+    0 -1px 0 rgba(0,0,0,.35);
+  pointer-events:none;
+}
+.door__panel--a{left:15%;right:15%;top:6.5%;height:23%}
+.door__panel--b{left:15%;right:15%;top:34%;height:26%}
+.door__panel--c{left:15%;right:15%;top:64.5%;height:27.5%}
+
+/* golden nameplate */
+.door__plate{
+  position:absolute;left:50%;top:41.5%;transform:translate(-50%,-50%);
+  width:70%;padding:.5em .4em .62em;
+  border-radius:2px;
+  background:
+    linear-gradient(165deg, #f0d9a9 0%, #c8a165 34%, #9c7736 66%, #e0c58f 100%);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.55) inset,
+    0 -1px 0 rgba(0,0,0,.35) inset,
+    0 6px 14px -6px rgba(0,0,0,.75),
+    0 0 0 1px rgba(90,66,24,.5);
+  text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:.22em;
+  z-index:4;
+  transition:box-shadow .55s var(--ease),transform .55s var(--ease);
+}
+.door__plate::before,
+.door__plate::after{
+  content:"";position:absolute;top:50%;width:3px;height:3px;border-radius:50%;
+  background:rgba(70,50,18,.55);transform:translateY(-50%);
+  box-shadow:0 0 0 .5px rgba(255,255,255,.4);
+}
+.door__plate::before{left:.35em}
+.door__plate::after{right:.35em}
+.door:hover .door__plate{
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.7) inset,
+    0 -1px 0 rgba(0,0,0,.35) inset,
+    0 10px 22px -8px rgba(0,0,0,.8),
+    0 0 22px rgba(200,161,101,.42),
+    0 0 0 1px rgba(90,66,24,.5);
+}
+.door__plate-num{
+  font-family:var(--f-mono);font-size:.46rem;letter-spacing:.3em;
+  color:rgba(58,42,14,.72);line-height:1;
+}
+.door__plate-name{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(.52rem,1.35vw,.8rem);
+  line-height:1.12;letter-spacing:-.015em;
+  color:#2c2109;
+  text-shadow:0 1px 0 rgba(255,255,255,.4);
+}
+
+/* hinges on the left edge */
+.door__hinge{
+  position:absolute;left:-3px;width:9px;
+  border-radius:1px;
+  background:linear-gradient(90deg,#8d6b2e,#e6cb93 42%,#a9823f 72%,#6d5220);
+  box-shadow:0 1px 3px rgba(0,0,0,.7),inset 0 0 0 .5px rgba(255,255,255,.3);
+  z-index:5;
+}
+.door__hinge--t{top:11%;height:13%}
+.door__hinge--m{top:44%;height:13%}
+.door__hinge--b{top:77%;height:13%}
+.door__hinge::after{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:5px;height:5px;border-radius:50%;background:rgba(50,36,12,.5);
+  box-shadow:0 0 0 .5px rgba(255,255,255,.35);
+}
+
+/* handle assembly */
+.door__handle{
+  position:absolute;right:8.5%;top:47%;z-index:6;
+  width:clamp(16px,3.2vw,26px);aspect-ratio:1;
+  display:grid;place-items:center;
+  transform:translateY(-50%);
+  transform-style:preserve-3d;
+}
+.door__rose{
+  position:absolute;inset:-22%;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 34% 26%, #f6e2b6, #c8a165 38%, #8d6b2e 74%, #5f4620);
+  box-shadow:
+    0 2px 5px rgba(0,0,0,.75),
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 2px rgba(0,0,0,.4);
+}
+.door__knob{
+  position:relative;
+  width:78%;aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 24%, #fff4d8 0%, #edd3a1 18%, #c8a165 46%, #9a7635 76%, #6b5122 100%);
+  box-shadow:
+    0 4px 8px rgba(0,0,0,.7),
+    0 1px 0 rgba(255,255,255,.75) inset,
+    -2px 0 4px rgba(0,0,0,.35) inset;
+  transform:translateZ(9px) rotateZ(0deg);
+  transition:transform .6s var(--ease),box-shadow .5s;
+}
+.door__knob::after{
+  content:"";position:absolute;left:24%;top:18%;width:34%;height:24%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.95),transparent 70%);
+  filter:blur(.5px);
+}
+.door:hover .door__knob{
+  transform:translateZ(13px) rotateZ(-16deg) scale(1.07);
+  box-shadow:
+    0 7px 13px rgba(0,0,0,.72),
+    0 1px 0 rgba(255,255,255,.85) inset,
+    -2px 0 4px rgba(0,0,0,.3) inset,
+    0 0 20px rgba(200,161,101,.5);
+}
+.door.is-open .door__knob{transform:translateZ(11px) rotateZ(-26deg)}
+
+/* keyhole below the handle */
+.door__keyhole{
+  position:absolute;right:calc(8.5% + clamp(5px,1vw,9px));top:56.5%;z-index:6;
+  width:clamp(8px,1.4vw,11px);aspect-ratio:.7;
+  border-radius:50% 50% 40% 40%/60% 60% 40% 40%;
+  background:radial-gradient(circle at 50% 30%, #1a1408 0%, #050402 70%);
+  box-shadow:
+    0 0 0 1px rgba(200,161,101,.75),
+    0 0 0 2.5px rgba(0,0,0,.5),
+    inset 0 1px 2px rgba(0,0,0,.9);
+}
+.door__keyhole span{
+  position:absolute;left:50%;top:52%;transform:translateX(-50%);
+  width:44%;height:62%;border-radius:0 0 2px 2px;
+  background:#050402;
+}
+
+/* the back of the leaf (seen while opening) */
+.door__back{
+  position:absolute;inset:0;
+  border-radius:3px;
+  transform:rotateY(180deg);
+  backface-visibility:hidden;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.35), transparent 14%, transparent 86%, rgba(0,0,0,.3)),
+    linear-gradient(180deg, var(--door-deep) 0%, #0a0908 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.08),
+    inset 0 0 60px rgba(0,0,0,.7);
+}
+.door__back::before{
+  content:"";position:absolute;inset:9%;
+  border:1px solid rgba(255,255,255,.07);border-radius:2px;
+}
+.door__back::after{
+  content:"";position:absolute;right:9%;top:50%;transform:translateY(-50%);
+  width:clamp(10px,2vw,15px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 34% 26%,#e6cb93,#a9823f 60%,#5f4620);
+  box-shadow:0 2px 5px rgba(0,0,0,.7);
+}
+
+/* light spilling onto the floor */
+.door__shadow{
+  position:absolute;left:6%;right:6%;bottom:-6%;
+  height:18%;
+  background:radial-gradient(ellipse at 50% 0%, rgba(0,0,0,.72), transparent 72%);
+  filter:blur(10px);
+  z-index:1;
+  transition:opacity .8s var(--ease),transform .8s var(--ease);
+}
+.door.is-open .door__shadow{
+  background:radial-gradient(ellipse at 50% 0%, rgba(255,225,175,.30), transparent 74%);
+  transform:translateY(2%) scaleX(1.06);
+}
+
+/* the caption / click target under each door */
+.door__trigger{
+  position:relative;display:flex;align-items:center;gap:.55rem;
+  width:100%;margin-top:clamp(1rem,2vw,1.5rem);
+  padding:.68rem .1rem .34rem;
+  border-top:1px solid rgba(255,255,255,.12);
+  text-align:left;
+  transition:border-color .45s var(--ease);
+}
+.door__trigger:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:3px}
+.door__cap-num{
+  font-family:var(--f-mono);font-size:.54rem;letter-spacing:.16em;color:var(--gold);
+  flex:none;transition:color .4s;
+}
+.door__cap-name{
+  font-family:var(--f-head);font-weight:600;
+  font-size:clamp(.68rem,1.1vw,.82rem);letter-spacing:-.005em;color:#d5d0c7;
+  transition:color .4s,transform .5s var(--ease);
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.door__cap-arrow{
+  margin-left:auto;flex:none;font-size:.8rem;color:#6f6a62;
+  transition:transform .5s var(--ease),color .4s;
+}
+.door:hover .door__trigger{border-color:rgba(200,161,101,.45)}
+.door:hover .door__cap-name{color:#fff;transform:translateX(2px)}
+.door:hover .door__cap-arrow{transform:translate(2px,-2px);color:var(--gold)}
+.door.is-open .door__cap-name{color:var(--gold-lt)}
+
+/* the open door lifts its neighbours down a touch */
+.doors__row.is-processing .door.is-open{transform:translateY(-4px);transition:transform .9s var(--ease)}
+
+/* a soft key light from above, so the wall reads as a wall */
+.doors__row::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2.5rem;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+  opacity:0;
+}
+.doors__row{position:relative}
+
+/* ---------- DUST / FLOOR LIGHT ---------- */
+.doors__floor{
+  position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,transparent,rgba(200,161,101,.035) 62%,transparent);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1180px){
+  .doors__row{gap:clamp(.7rem,1.6vw,1.1rem)}
+  .door__plate-name{font-size:clamp(.5rem,1.05vw,.66rem)}
+  .door__plate{width:74%}
+}
+@media (max-width:900px){
+  .doors__row{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(1.2rem,4vw,2rem);
+    perspective:1800px;
+  }
+  .door__scene{perspective:1100px}
+  .door__plate-name{font-size:clamp(.6rem,2.4vw,.9rem)}
+  .door__cap-name{font-size:.8rem}
+  .door__knob{transform:translateZ(7px)}
+  .door:hover .door__knob{transform:translateZ(9px) rotateZ(-10deg)}
+}
+@media (max-width:560px){
+  .doors__row{gap:.85rem}
+  .door__wrap{aspect-ratio:.56}
+  .door__plate{width:80%;padding:.4em .3em .5em}
+  .door__plate-num{font-size:.42rem;letter-spacing:.2em}
+  .door__plate-name{font-size:.56rem}
+  .door__handle{right:11%;width:14px}
+  .door__keyhole{right:calc(11% + 4px);width:7px}
+  .door__trigger{gap:.4rem;padding-top:.55rem;margin-top:.8rem}
+  .door__cap-num{display:none}
+  .door__cap-name{font-size:.72rem}
+  .door__cap-arrow{font-size:.7rem}
+  .door__panel--a{top:7%}
+  .doors__sub{font-size:.88rem}
+}
+
+/* reduced motion: keep the door usable, drop the theatrics */
+@media (prefers-reduced-motion:reduce){
+  .door__wrap{transform:none!important}
+  .door__leaf{transition:transform .3s linear!important}
+  .door__sheen{display:none}
+}
+
+/* ---------- CINEMATIC HAND-OFF ---------- */
+/* when a door opens, the rest of the wall steps back into shadow */
+.doors.is-entering .doors__head{opacity:.32;transform:translateY(-6px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.doors.is-entering .door:not(.is-open) .door__face{filter:brightness(.62) saturate(.8)}
+.doors__head{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+
+/* warm light bleeding out of the opening */
+.door__room::after{
+  content:"";position:absolute;left:50%;bottom:-30%;width:150%;height:90%;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 100%, rgba(255,214,150,.55), rgba(200,161,101,.18) 42%, transparent 72%);
+  filter:blur(16px);
+  opacity:0;
+  transition:opacity 1.2s .25s var(--ease);
+  pointer-events:none;
+}
+.door.is-open .door__room::after{opacity:1}
+
+/* a highlight travelling along the top rail of the wall */
+.doors.is-live .door__wrap::after{
+  content:"";position:absolute;left:0;right:0;top:-1px;height:1px;z-index:9;
+  background:linear-gradient(90deg,transparent,rgba(200,161,101,.75),transparent);
+  opacity:0;
+  animation:rail-sweep 11s linear infinite;
+  pointer-events:none;
+}
+.door:nth-child(2) .door__wrap::after{animation-delay:1.4s}
+.door:nth-child(3) .door__wrap::after{animation-delay:2.8s}
+.door:nth-child(4) .door__wrap::after{animation-delay:4.2s}
+@keyframes rail-sweep{
+  0%{opacity:0;transform:translateX(-60%)}
+  12%{opacity:.9}
+  38%{opacity:.9;transform:translateX(60%)}
+  50%,100%{opacity:0;transform:translateX(60%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .doors.is-live .door__wrap::after{animation:none;opacity:.25}
+}
