@@ -600,24 +600,160 @@
   })();
 
   /* ---------------------------------------------------------
-     10. MARQUEES (photos + contact)
+     10. GALLERY + LIGHTBOX
   --------------------------------------------------------- */
-  (function marquees() {
-    const track = $(".moments__track");
-    if (track && !reduced) {
-      if (hasGSAP && window.ScrollTrigger) {
-        gsap.to(track, {
-          xPercent: -50,
-          ease: "none",
-          scrollTrigger: { trigger: ".moments", start: "top bottom", end: "bottom top", scrub: 1 },
-        });
+  (function gallery() {
+    const items = $$(".gallery__item");
+    const box = $("#lightbox");
+    if (!items.length || !box) return;
+
+    const img = $("#lightboxImg");
+    const cap = $("#lightboxCaption");
+    const count = $("#lightboxCount");
+    const thumbs = $("#lightboxThumbs");
+    const btnPrev = $("#lightboxPrev");
+    const btnNext = $("#lightboxNext");
+    const btnClose = $("#lightboxClose");
+
+    let index = 0;
+    let lastFocus = null;
+
+    // build the thumbnail rail from the same source of truth
+    const data = items.map((el) => {
+      const i = el.querySelector("img");
+      return {
+        src: i.getAttribute("src"),
+        alt: i.getAttribute("alt") || "",
+        caption: el.querySelector(".gallery__caption").textContent.trim(),
+      };
+    });
+
+    if (thumbs) {
+      data.forEach((d, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "lightbox__thumb";
+        b.setAttribute("aria-label", "View photo " + (i + 1));
+        b.innerHTML = '<img src="' + d.src + '" alt="" loading="lazy" />';
+        b.addEventListener("click", () => show(i));
+        thumbs.appendChild(b);
+      });
+    }
+
+    function show(i) {
+      index = (i + data.length) % data.length;
+      const d = data[index];
+      box.classList.remove("is-ready");
+
+      const paint = () => {
+        img.src = d.src;
+        img.alt = d.alt;
+        if (cap) cap.textContent = d.caption;
+        if (count) count.textContent = String(index + 1).padStart(2, "0") + " / " + String(data.length).padStart(2, "0");
+        $$(".lightbox__thumb", box).forEach((t, k) => t.classList.toggle("is-active", k === index));
+        box.classList.add("is-ready");
+      };
+
+      if (img.getAttribute("src")) {
+        // brief cross-fade between frames
+        img.style.opacity = "0";
+        setTimeout(paint, 120);
+      } else {
+        paint();
       }
     }
-    const ct = $(".contact__marquee-track");
-    if (ct && !reduced) {
-      if (hasGSAP) {
-        gsap.to(ct, { xPercent: -50, duration: 26, ease: "none", repeat: -1 });
+
+    function open(i) {
+      lastFocus = document.activeElement;
+      box.classList.add("is-open");
+      box.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      show(i);
+      if (btnClose) btnClose.focus();
+      if (hasGSAP && !reduced) {
+        gsap.fromTo(
+          ".lightbox__stage",
+          { y: 26, scale: 0.985, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }
+        );
       }
+    }
+
+    function close() {
+      box.classList.remove("is-open", "is-ready");
+      box.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    items.forEach((el) =>
+      el.addEventListener("click", () => open(parseInt(el.dataset.index, 10) || 0))
+    );
+
+    btnPrev && btnPrev.addEventListener("click", () => show(index - 1));
+    btnNext && btnNext.addEventListener("click", () => show(index + 1));
+    btnClose && btnClose.addEventListener("click", close);
+    $$("[data-lb-close]", box).forEach((el) => el.addEventListener("click", close));
+
+    document.addEventListener("keydown", (e) => {
+      if (!box.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        show(index + 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        show(index - 1);
+      } else if (e.key === "Tab") {
+        // keep focus inside the dialog
+        const focusables = $$("button", box).filter((b) => b.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    // swipe on touch
+    let sx = null;
+    box.addEventListener("touchstart", (e) => {
+      sx = e.changedTouches[0].clientX;
+    }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 55) show(index + (dx < 0 ? 1 : -1));
+      sx = null;
+    }, { passive: true });
+
+    // subtle staggered reveal of the grid
+    if (hasGSAP && window.ScrollTrigger && !reduced) {
+      gsap.from(".gallery__item", {
+        y: 30,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.06,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".gallery__grid", start: "top 88%", once: true },
+      });
+    }
+  })();
+
+  /* ---------------------------------------------------------
+     10b. CONTACT MARQUEE
+  --------------------------------------------------------- */
+  (function contactMarquee() {
+    const ct = $(".contact__marquee-track");
+    if (ct && !reduced && hasGSAP) {
+      gsap.to(ct, { xPercent: -50, duration: 26, ease: "none", repeat: -1 });
     }
   })();
 
