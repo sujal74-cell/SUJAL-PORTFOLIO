@@ -1043,6 +1043,61 @@
           <span>More experiments live on GitHub.</span>
           <a href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer" class="link-arrow magnetic">Visit my GitHub <span>→</span></a>
         </div>
+
+        <!-- ============ BUILDING IN PUBLIC ============ -->
+        <div class="gh" id="github">
+          <div class="gh__head">
+            <div>
+              <p class="eyebrow eyebrow--dark"><span class="eyebrow__dot"></span> Building in public</p>
+              <h3 class="gh__title">Straight from GitHub<span class="dot">.</span></h3>
+            </div>
+            <div class="gh__status" id="ghStatus" aria-live="polite">
+              <span class="gh__live-dot"></span>
+              <span id="ghStatusText">Fetching live data…</span>
+            </div>
+          </div>
+
+          <div class="gh__body" id="ghBody">
+            <!-- skeleton, replaced by live data -->
+            <div class="gh__skeleton" id="ghSkeleton" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+
+            <div class="gh__content" id="ghContent" hidden>
+              <div class="gh__profile">
+                <a class="gh__avatar-link" id="ghAvatarLink" href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer">
+                  <span class="gh__avatar-fallback" id="ghAvatarFallback" aria-hidden="true">SS</span>
+                  <img class="gh__avatar" id="ghAvatar" src="" alt="" width="64" height="64" loading="lazy" />
+                </a>
+                <div class="gh__profile-meta">
+                  <a class="gh__handle" id="ghHandle" href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer">@sujal74-cell</a>
+                  <ul class="gh__stats">
+                    <li><strong id="ghRepos">—</strong> repositories</li>
+                    <li><strong id="ghStars">—</strong> stars</li>
+                    <li><strong id="ghFollowers">—</strong> followers</li>
+                  </ul>
+                </div>
+                <a class="btn btn--line btn--sm magnetic" id="ghProfileBtn" href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer">
+                  <span>Visit profile</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                </a>
+              </div>
+
+              <div class="gh__repos" id="ghRepos-list"></div>
+
+              <div class="gh__footer">
+                <div class="gh__langs" id="ghLangs" aria-label="Languages used across repositories"></div>
+                <p class="gh__updated" id="ghUpdated"></p>
+              </div>
+            </div>
+
+            <div class="gh__fallback" id="ghFallback" hidden>
+              <p>Live GitHub data isn't available right now — the API is likely rate-limiting.</p>
+              <a class="link-arrow magnetic" href="https://github.com/sujal74-cell" target="_blank" rel="noopener noreferrer">See everything on GitHub <span>→</span></a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -1129,6 +1184,7 @@
   <script src="vendor/gsap/ScrollTrigger.min.js"></script>
   <script src="vendor/gsap/ScrollToPlugin.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/github.js"></script>
   <script src="js/doors.js"></script>
 </body>
 </html>
