@@ -19,6 +19,7 @@ Live: **https://sujalshahport74.vercel.app**
 | Projects | Featured **LinkOra** with large preview, stack, GitHub and Live links; plus Geeta Bill, Inventory Management and EcoSwitch |
 | Gallery | "Through my lens." — photo grid with a full-screen lightbox (arrows, thumbnails, captions, keyboard + swipe) |
 | Building in public | Live GitHub strip: latest repos, languages, stars and last-push times, via a cached serverless proxy |
+| Consistency | "A year of commits." — the GitHub contribution calendar, recoloured to the site palette, with totals, streaks and a best day |
 | Contact | "Got an idea? / Let's build something together." with the only configured channels: email and GitHub |
 
 ## Stack
@@ -34,7 +35,9 @@ css/doors.css     the 3D door system
 js/main.js        preloader, nav, reveals, notebook, timeline, counters, gallery, cursor
 js/doors.js       door tilt, opening logic and section hand-off
 js/github.js      "Building in public" strip (talks to /api/github)
+js/contributions.js  contribution calendar (talks to /api/contributions)
 api/github.js     cached serverless proxy for the GitHub API
+api/contributions.js  contribution calendar, parsed from GitHub profile HTML
 vendor/gsap/      gsap, ScrollTrigger, ScrollToPlugin
 assets/           profile portrait, project screenshots, photos
 ```
@@ -57,6 +60,35 @@ optional — the strip works without it, just with the lower limit.
 
 The section only fetches when it scrolls near the viewport, so visitors who
 never reach it cost nothing.
+
+## The contribution calendar
+
+`/api/contributions` powers the "A year of commits." panel below the repos strip.
+The contribution calendar is not in GitHub's REST API at all, and the GraphQL
+field that exposes it (`contributionsCollection`) needs a token with the
+`read:user` scope — so this function reads the public profile page instead:
+
+```
+https://github.com/users/sujal74-cell/contributions
+```
+
+Each day is a `<td data-date data-level>` with its count in the paired
+`<tool-tip>` ("42 contributions on December 7th"). The parser walks both,
+builds Sunday-aligned week columns, derives totals, streaks and the best day,
+then caches the result with the same 30-minute CDN window as the repos endpoint.
+
+That caching **is** the "live tracking": commit to GitHub and the calendar
+updates on the next visit after the window rolls over. No cron job, no redeploy,
+nothing to keep in sync — the site is a thin read of GitHub's own numbers.
+
+Because this depends on GitHub's markup rather than a stable API, the panel is
+strictly optional: if the endpoint fails or the markup changes, the panel stays
+hidden with no gap left behind and the repos strip above it is unaffected. The
+parser is the thing to check first if the calendar ever goes missing.
+
+The grid is drawn responsively — cells scale between 7px and 18px to fit the
+card, and on narrow screens it scrolls horizontally, opening on the most recent
+weeks rather than a year ago.
 
 ## Editing the timeline
 
