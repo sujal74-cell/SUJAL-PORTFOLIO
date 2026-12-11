@@ -753,18 +753,110 @@
         </div>
       </div>
 
-      <div class="moments" aria-hidden="true">
-        <div class="moments__track">
-          <img src="assets/photos/photo-1.jpg" alt="" loading="lazy" />
-          <img src="assets/photos/photo-4.jpg" alt="" loading="lazy" />
-          <img src="assets/photos/photo-2.jpg" alt="" loading="lazy" />
-          <img src="assets/photos/photo-6.jpg" alt="" loading="lazy" />
-          <img src="assets/photos/photo-5.jpg" alt="" loading="lazy" />
-          <img src="assets/photos/photo-1.jpg" alt="" loading="lazy" />
-          <img src="assets/photos/photo-4.jpg" alt="" loading="lazy" />
-          <img src="assets/photos/photo-2.jpg" alt="" loading="lazy" />
-          <img src="assets/photos/photo-6.jpg" alt="" loading="lazy" />
-          <img src="assets/photos/photo-5.jpg" alt="" loading="lazy" />
+      <!-- ============ GALLERY ============ -->
+      <div class="gallery" id="gallery">
+        <div class="section-pad">
+          <header class="gallery__head">
+            <div>
+              <p class="eyebrow eyebrow--dark"><span class="eyebrow__dot"></span> Beyond the code</p>
+              <h2 class="display gallery__title" data-reveal-lines>
+                <span class="line"><span class="line__i">Through my</span></span>
+                <span class="line"><span class="line__i">lens<em>.</em></span></span>
+              </h2>
+            </div>
+            <p class="gallery__note">
+              Frames I've collected while travelling — the same instinct as coding, really:
+              composition, patience, and noticing what most people walk past.
+              <span>Tap any photo to view it full screen.</span>
+            </p>
+          </header>
+
+          <div class="gallery__grid" id="galleryGrid">
+          <button class="gallery__item gallery__item--wide" type="button" data-index="0"
+                  aria-label="Open photo: Tea plantation hills covered in mist">
+            <img src="assets/photos/photo-1.jpg" alt="Tea plantation hills covered in mist" loading="lazy" width="564" height="1002" />
+            <span class="gallery__overlay">
+              <span class="gallery__caption">Munnar, Kerala</span>
+              <span class="gallery__cta">View <span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+          <button class="gallery__item" type="button" data-index="1"
+                  aria-label="Open photo: River flowing through dense green jungle">
+            <img src="assets/photos/photo-2.jpg" alt="River flowing through dense green jungle" loading="lazy" width="564" height="1002" />
+            <span class="gallery__overlay">
+              <span class="gallery__caption">Rain country</span>
+              <span class="gallery__cta">View <span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+          <button class="gallery__item" type="button" data-index="2"
+                  aria-label="Open photo: City skyline at dusk under dramatic clouds">
+            <img src="assets/photos/photo-3.jpg" alt="City skyline at dusk under dramatic clouds" loading="lazy" width="564" height="1002" />
+            <span class="gallery__overlay">
+              <span class="gallery__caption">Evening, from home</span>
+              <span class="gallery__cta">View <span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+          <button class="gallery__item" type="button" data-index="3"
+                  aria-label="Open photo: Waterfall cascading through a lush green forest">
+            <img src="assets/photos/photo-4.jpg" alt="Waterfall cascading through a lush green forest" loading="lazy" width="564" height="1002" />
+            <span class="gallery__overlay">
+              <span class="gallery__caption">Monsoon falls</span>
+              <span class="gallery__cta">View <span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+          <button class="gallery__item" type="button" data-index="4"
+                  aria-label="Open photo: Church architecture under a bright blue sky">
+            <img src="assets/photos/photo-5.jpg" alt="Church architecture under a bright blue sky" loading="lazy" width="564" height="1002" />
+            <span class="gallery__overlay">
+              <span class="gallery__caption">Old stone, new light</span>
+              <span class="gallery__cta">View <span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+          <button class="gallery__item" type="button" data-index="5"
+                  aria-label="Open photo: Rain-misted river and hills through palm fronds">
+            <img src="assets/photos/photo-6.jpg" alt="Rain-misted river and hills through palm fronds" loading="lazy" width="564" height="1002" />
+            <span class="gallery__overlay">
+              <span class="gallery__caption">Watching the rain</span>
+              <span class="gallery__cta">View <span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+          <button class="gallery__item" type="button" data-index="6"
+                  aria-label="Open photo: Hillside at dusk with scattered warm lights">
+            <img src="assets/photos/photo-7.jpg" alt="Hillside at dusk with scattered warm lights" loading="lazy" width="564" height="1002" />
+            <span class="gallery__overlay">
+              <span class="gallery__caption">Blue hour</span>
+              <span class="gallery__cta">View <span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ LIGHTBOX ============ -->
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true"
+           aria-label="Photo viewer" aria-hidden="true">
+        <div class="lightbox__backdrop" data-lb-close></div>
+
+        <div class="lightbox__stage">
+          <figure class="lightbox__figure">
+            <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+            <figcaption class="lightbox__meta">
+              <span class="lightbox__caption" id="lightboxCaption"></span>
+              <span class="lightbox__count" id="lightboxCount"></span>
+            </figcaption>
+          </figure>
+
+          <button class="lightbox__nav lightbox__nav--prev" type="button" id="lightboxPrev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button class="lightbox__nav lightbox__nav--next" type="button" id="lightboxNext" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+          <button class="lightbox__close" type="button" id="lightboxClose" aria-label="Close photo viewer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+
+          <div class="lightbox__thumbs" id="lightboxThumbs" aria-hidden="true"></div>
         </div>
       </div>
     </section>
