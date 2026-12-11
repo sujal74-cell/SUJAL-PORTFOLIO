@@ -507,7 +507,7 @@
     milestones.forEach((m) => io.observe(m));
 
     let current = "";
-    let rolling = false;
+    let yearTween = null;
 
     function setYear(year, lbl, instant) {
       if (label && lbl) label.textContent = lbl;
@@ -518,29 +518,28 @@
 
       // instant path: reduced motion, no GSAP, or the very first paint
       if (instant || reduced || !hasGSAP) {
+        if (yearTween) yearTween.kill();
+        yearTween = null;
+        yearText.style.transform = "";
+        yearText.style.opacity = "";
         yearText.textContent = year;
         if (ghost) ghost.textContent = year;
         return;
       }
-      if (rolling) return;
-      rolling = true;
 
-      gsap
-        .timeline({
-          onComplete: () => {
-            rolling = false;
-          },
-        })
-        .to(yearText, { yPercent: -55, opacity: 0, duration: 0.26, ease: "power2.in" })
-        .add(() => {
-          yearText.textContent = year;
-          if (ghost) ghost.textContent = year;
-        })
-        .fromTo(
-          yearText,
-          { yPercent: 55, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.55, ease: "power3.out" }
-        );
+      // Never drop an update: kill any roll in flight and roll the latest
+      // year in immediately, so the big number always matches the chapter.
+      if (yearTween) yearTween.kill();
+
+      gsap.set(yearText, { yPercent: -55, opacity: 0 });
+      yearText.textContent = year;
+      if (ghost) ghost.textContent = year;
+      yearTween = gsap.to(yearText, {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.55,
+        ease: "power3.out",
+      });
     }
 
     if (hasGSAP && window.ScrollTrigger) {
