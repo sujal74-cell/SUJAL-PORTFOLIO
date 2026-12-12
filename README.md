@@ -97,6 +97,44 @@ The Future milestone is intentionally open. In `index.html`, find the
 the same `data-year` / `data-label` / `data-ghost` pattern, so adding a new chapter is a
 copy-paste of one `<article class="milestone">` block.
 
+## Visitor analytics
+
+Visitor counts come from **Vercel Web Analytics**, which is built into the
+platform the site already runs on — no third-party script, no database, no
+cookie banner, and nothing about the data exposed in the page. The numbers are
+readable only in the Vercel dashboard, behind your login:
+
+> **Vercel → your project → Analytics** tab
+
+`index.html` carries the no-framework install in `<head>`:
+
+```html
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+```
+
+The first tag is just a queue stub, so no visit is lost while the real script
+loads; Vercel serves the second from its own edge. Locally that path 404s,
+which is expected — it only exists on Vercel.
+
+**Two conditions matter, and the dashboard one is easy to forget:**
+
+1. Web Analytics must be **enabled** in the project (Analytics tab → Enable).
+   The project carries a `webAnalytics` id either way, so an id alone does not
+   mean it is switched on — check the Analytics tab actually shows data.
+2. Data only appears once the script is deployed, so a visit before this
+   change was never counted.
+
+To confirm it is working, load the live site and look for a request to
+`/_vercel/insights/view` in the browser's Network tab.
+
+Vercel keeps the raw data for a limited window on the free plan and rolls it
+into daily and monthly aggregates — good enough for "how many people visited",
+not an archival analytics system. If a permanent, self-owned record is ever
+needed, that is the point at which a small database pays for itself.
+
 ## Local preview
 
 ```bash

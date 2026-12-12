@@ -26,6 +26,19 @@
 
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/doors.css" />
+
+  <!-- Vercel Web Analytics.
+       Plain static site, so this is the no-framework install: a queue stub
+       plus the script Vercel serves from its own edge at /_vercel/insights/.
+       No npm package and no build step involved. Must stay in <head> and must
+       keep load early so a visitor registers before the preloader finishes.
+       Nothing here is visible to visitors — the numbers are only readable in
+       the Vercel dashboard (Project -> Analytics), which is behind your login.
+       404s in local dev, which is expected: the path only exists on Vercel. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="is-loading">
   <a class="skip-link" href="#main">Skip to main content</a>
